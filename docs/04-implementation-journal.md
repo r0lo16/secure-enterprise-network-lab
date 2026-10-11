@@ -60,3 +60,38 @@ Command output captured during the Phase 0 working session; no sensitive raw hos
 
 **Next step:**  
 Complete the remaining functional/security requirements and expand the trust-zone/threat model before defining VLAN IDs and IP addressing.
+
+---
+
+### 2026-10-11 — Phase 0 / Lab A and Lab B separation decision
+
+**Goal:**  
+Clarify whether the Packet Tracer and Proxmox environments need to be technically integrated.
+
+**Changes made:**  
+- Declared Lab A (Cisco Packet Tracer) and Lab B (Proxmox) as separate technical environments within one project.
+- Defined Lab A as the Cisco L2/L3 design and network-control validation environment.
+- Defined Lab B as the real firewall, IDS/IPS, logging and controlled offensive-testing environment.
+- Explicitly excluded routed links, tunnels, bridges or traffic exchange between Packet Tracer and Proxmox.
+- Confirmed that both environments share only the logical security model, methodology, documentation and evidence repository.
+
+**Validation performed:**  
+Reviewed the project scope against the intended capabilities of Packet Tracer and the isolated Proxmox lab.
+
+**Result:**  
+The architecture is intentionally split into two complementary labs. No technical synchronization between Packet Tracer and Proxmox is required.
+
+**Problem encountered:**  
+The previous wording could be interpreted as if both labs were expected to form one connected network.
+
+**Root cause:**  
+Project documentation described shared trust zones and methodology without explicitly stating the lack of network integration.
+
+**Fix or decision:**  
+Document the separation as an intentional architecture decision. Keep naming, trust concepts, policies and test methodology consistent, but keep all traffic and configuration local to each lab.
+
+**Evidence:**  
+Updated architecture documentation and corresponding Notion pages.
+
+**Next step:**  
+Continue Phase 0 with device and interface naming conventions.
