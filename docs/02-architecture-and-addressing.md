@@ -9,8 +9,12 @@ This document will be completed during Phase 0 before any device configuration b
 - Headquarters with redundant distribution devices
 - Access layer for users, servers, management, IoT and guests
 - Branch office connected through routed WAN
-- Central services for DHCP, AAA, Syslog and NTP
+- Central services for DHCP, DNS, AAA, Syslog and NTP
+- Internal HTTPS portal in HQ, reachable by users as `https://portal.corp.lab`
 - Internet simulation for NAT and ACL validation
+- HQ represents approximately 80–120 employees
+- Branch represents approximately 20–30 employees
+- Only a small number of Packet Tracer endpoints are required to represent each logical user/device group
 
 ### Lab B — Proxmox
 
@@ -19,17 +23,41 @@ This document will be completed during Phase 0 before any device configuration b
 - Kali resides in the isolated attacker/test zone
 - Suricata runs on OPNsense
 - Grafana, Loki and Alloy collect and present security evidence
+- Proxmox host has one physical Ethernet interface (`eno1`)
+- Proxmox management currently uses `vmbr0` with `192.168.20.10/24`, gateway `192.168.20.1`
+- Lab B must be designed as a single-NIC architecture using logical isolation through virtual bridges/VLANs/firewall policy as appropriate
+
+## Initial traffic requirements
+
+The following requirements are approved as the current Phase 0 baseline and will be expanded into a full inter-zone matrix later.
+
+| Source | Destination | Service | Policy |
+|---|---|---|---|
+| HQ Users | Internal DNS | TCP/UDP 53 | Allow |
+| HQ Users | Internal Portal | TCP 443 | Allow |
+| HQ Users | Management | Any | Deny |
+| HQ Users | Other server services | Any | Deny by default |
+| Branch Users | Internal DNS | TCP/UDP 53 | Allow |
+| Branch Users | Internal Portal in HQ | TCP 443 | Allow |
+| Branch Users | Management | Any | Deny |
+| Branch Users | Other server services | Any | Deny by default |
+| Guest | Internal zones | Any | Deny |
+| Guest | Internet | Required outbound services | Allow |
+| IoT | Management | Any | Deny |
+| IoT | Users | Any | Deny by default |
+
+Default policy between trust zones remains deny unless a documented business flow requires access.
 
 ## Addressing worksheet
 
 | Site | VLAN | Name | Subnet | Gateway | DHCP range | Allowed destinations |
 |---|---:|---|---|---|---|---|
 | HQ | TBD | Management | TBD | TBD | Static | TBD |
-| HQ | TBD | Users | TBD | TBD | TBD | TBD |
-| HQ | TBD | Servers | TBD | TBD | Static | TBD |
-| HQ | TBD | IoT | TBD | TBD | TBD | TBD |
+| HQ | TBD | Users | TBD | TBD | TBD | DNS, internal HTTPS portal, Internet |
+| HQ | TBD | Servers | TBD | TBD | Static | Explicit only |
+| HQ | TBD | IoT | TBD | TBD | TBD | Explicit only |
 | HQ | TBD | Guest | TBD | TBD | TBD | Internet only |
-| Branch | TBD | Users | TBD | TBD | TBD | TBD |
+| Branch | TBD | Users | TBD | TBD | TBD | DNS, HQ internal HTTPS portal, Internet |
 | Proxmox | TBD | DMZ | TBD | TBD | Static | Explicit only |
 | Proxmox | TBD | Attacker | TBD | TBD | Static | Lab targets only |
 
@@ -44,6 +72,8 @@ Use predictable names such as:
 - DMZ-WEB-01
 - SEC-LOG-01
 - ATTACK-KALI-01
+
+Naming is not yet final and remains a Phase 0 task.
 
 ## Required diagrams
 
