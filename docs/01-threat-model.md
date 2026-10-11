@@ -2,12 +2,25 @@
 
 ## Protected assets
 
-- Administrative access to network devices and firewalls
-- Routing, switching and DHCP infrastructure
-- Internal user and server networks
-- DMZ services and application data
-- Security logs and monitoring pipeline
-- Configuration backups and automation files
+| ID | Asset | Description |
+|---|---|---|
+| A01 | Network infrastructure | Routers, switches and OPNsense used to provide connectivity and enforce segmentation. |
+| A02 | Administrative access | SSH, AAA and administrator accounts used to manage infrastructure. |
+| A03 | Network configuration | VLANs, ACLs, routing, HSRP, firewall policy and other security-relevant configuration. |
+| A04 | Core network services | DNS, DHCP, NTP, AAA and Syslog services required by the environment. |
+| A05 | Internal business portal | Legitimate HQ-hosted HTTPS service available as `https://portal.corp.lab`; this is not the intentionally vulnerable Juice Shop target. |
+| A06 | Internal user networks | HQ Users and Branch Users networks and their endpoint connectivity. |
+| A07 | Server network | Internal HQ server systems and services. |
+| A08 | Security monitoring | Suricata, Loki, Grafana and Grafana Alloy used for detection and evidence collection. |
+| A09 | DMZ services | Services deliberately placed in the DMZ, including OWASP Juice Shop as an intentionally vulnerable test target. |
+| A10 | Proxmox infrastructure | Proxmox host, virtual bridges, VMs and LXC containers supporting Lab B. |
+| A11 | Security evidence | Sanitized logs, PCAPs, screenshots, test commands and before/after results used to support security claims. |
+| A12 | Configuration repository | GitHub repository and project documentation containing configuration, design decisions and implementation history. |
+
+The internal business portal and OWASP Juice Shop serve different purposes:
+
+- `portal.corp.lab` is a legitimate business application in the HQ server environment and should be protected according to least-privilege rules.
+- OWASP Juice Shop is an intentionally vulnerable application in the DMZ and is used only as an authorized security-testing target.
 
 ## Threat actors
 
