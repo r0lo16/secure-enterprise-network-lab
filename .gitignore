@@ -1,0 +1,34 @@
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Large lab artifacts
+*.pcap
+*.pcapng
+*.vmdk
+*.vdi
+*.qcow2
+*.iso
+*.ova
+*.vma
+*.zst
+
+# Local tooling
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary and generated material
+tmp/
+output/
+*.log
