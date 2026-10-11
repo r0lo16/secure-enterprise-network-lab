@@ -76,17 +76,43 @@ Default policy between trust zones remains deny unless a documented business flo
 
 ## Naming convention
 
-Use predictable names such as:
+Device names follow the pattern `<SITE>-<TYPE>-<ROLE>-<NUMBER>` where applicable.
 
-- HQ-CORE-01, HQ-CORE-02
-- HQ-SW-01
-- BR-RTR-01, BR-SW-01
-- PVE-FW-01
-- DMZ-WEB-01
-- SEC-LOG-01
-- ATTACK-KALI-01
+### Packet Tracer / Lab A
 
-Naming is not yet final and remains a Phase 0 task.
+- `HQ-SW-CORE-01` — first HQ core/distribution switch
+- `HQ-SW-CORE-02` — second HQ core/distribution switch
+- `HQ-SW-ACC-01` — first HQ access switch
+- `HQ-SW-ACC-02` — second HQ access switch
+- `HQ-RTR-EDGE-01` — HQ edge/WAN router
+- `BR-SW-ACC-01` — Branch access switch
+- `BR-RTR-EDGE-01` — Branch edge/WAN router
+- `HQ-SRV-01` — internal HQ server when a generic server name is needed
+- `HQ-WEB-01` — internal business web portal (`portal.corp.lab`)
+- `HQ-DNS-01` — internal DNS service if deployed separately
+- `HQ-ADMIN-01` — administrator workstation
+- `HQ-USER-01` — representative HQ user workstation
+- `BR-USER-01` — representative Branch user workstation
+- `HQ-IOT-01` — representative HQ IoT device
+- `HQ-GUEST-01` — representative guest client
+
+### Proxmox / Lab B
+
+- `PVE-FW-01` — OPNsense firewall
+- `DMZ-WEB-01` — OWASP Juice Shop target
+- `ATTACK-KALI-01` — Kali Linux attacker/test VM
+- `SEC-LOG-01` — Loki/Grafana/Alloy logging and observability services
+
+### Interface naming and descriptions
+
+Physical Cisco interface names remain the platform defaults, for example `Gi0/1`, `Gi0/2`, `Fa0/1`, etc. Important links must use interface descriptions such as:
+
+- `UPLINK-TO-HQ-SW-CORE-02`
+- `TRUNK-TO-HQ-SW-ACC-01`
+- `USER-HQ-01`
+- `WAN-TO-BR-RTR-EDGE-01`
+
+The term `SD-WAN` is intentionally not used in device names because SD-WAN is not part of the current project scope.
 
 ## Required diagrams
 
