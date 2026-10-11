@@ -61,18 +61,33 @@ The following requirements are approved as the current Phase 0 baseline and will
 
 Default policy between trust zones remains deny unless a documented business flow requires access.
 
+## Approved VLAN plan — Lab A
+
+| VLAN | Name | Site / purpose | Trust zone |
+|---:|---|---|---|
+| 10 | MANAGEMENT | Network and administrative management | Management |
+| 20 | USERS-HQ | Headquarters user endpoints | Users |
+| 30 | SERVERS | Internal HQ services and `portal.corp.lab` | Servers |
+| 40 | IOT | Low-trust IoT endpoints | IoT |
+| 50 | GUEST | Guest endpoints with Internet-only access | Guest |
+| 60 | USERS-BR | Branch user endpoints | Users |
+| 999 | BLACKHOLE | Unused access ports / parking VLAN | None |
+
+Voice VLAN is intentionally excluded from the base scope because IP telephony is not being implemented or tested in this project.
+
 ## Addressing worksheet
 
 | Site | VLAN | Name | Subnet | Gateway | DHCP range | Allowed destinations |
 |---|---:|---|---|---|---|---|
-| HQ | TBD | Management | TBD | TBD | Static | TBD |
-| HQ | TBD | Users | TBD | TBD | TBD | DNS, internal HTTPS portal, Internet |
-| HQ | TBD | Servers | TBD | TBD | Static | Explicit only |
-| HQ | TBD | IoT | TBD | TBD | TBD | Explicit only |
-| HQ | TBD | Guest | TBD | TBD | TBD | Internet only |
-| Branch | TBD | Users | TBD | TBD | TBD | DNS, HQ internal HTTPS portal, Internet |
-| Proxmox | TBD | DMZ | TBD | TBD | Static | Explicit only |
-| Proxmox | TBD | Attacker | TBD | TBD | Static | Lab targets only |
+| HQ | 10 | Management | TBD | TBD | Static | Administrative destinations only |
+| HQ | 20 | Users-HQ | TBD | TBD | TBD | DNS, internal HTTPS portal, Internet |
+| HQ | 30 | Servers | TBD | TBD | Static | Explicit only |
+| HQ | 40 | IoT | TBD | TBD | TBD | Explicit only |
+| HQ | 50 | Guest | TBD | TBD | TBD | Internet only |
+| Branch | 60 | Users-BR | TBD | TBD | TBD | DNS, HQ internal HTTPS portal, Internet |
+| HQ/Branch | 999 | Blackhole | No routed user subnet required | None | None | None |
+| Proxmox | N/A | DMZ | TBD | TBD | Static | Explicit only |
+| Proxmox | N/A | Attacker | TBD | TBD | Static | Lab targets only |
 
 ## Naming convention
 
