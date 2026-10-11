@@ -75,19 +75,21 @@ Default policy between trust zones remains deny unless a documented business flo
 
 Voice VLAN is intentionally excluded from the base scope because IP telephony is not being implemented or tested in this project.
 
-## Addressing worksheet
+## Approved IP addressing plan — Lab A
 
-| Site | VLAN | Name | Subnet | Gateway | DHCP range | Allowed destinations |
+| Site | VLAN | Name | Subnet | Gateway | DHCP / assignment | Allowed destinations |
 |---|---:|---|---|---|---|---|
-| HQ | 10 | Management | TBD | TBD | Static | Administrative destinations only |
-| HQ | 20 | Users-HQ | TBD | TBD | TBD | DNS, internal HTTPS portal, Internet |
-| HQ | 30 | Servers | TBD | TBD | Static | Explicit only |
-| HQ | 40 | IoT | TBD | TBD | TBD | Explicit only |
-| HQ | 50 | Guest | TBD | TBD | TBD | Internet only |
-| Branch | 60 | Users-BR | TBD | TBD | TBD | DNS, HQ internal HTTPS portal, Internet |
+| HQ | 10 | Management | `10.10.10.0/24` | `10.10.10.1` | Static | Administrative destinations only |
+| HQ | 20 | Users-HQ | `10.10.20.0/24` | `10.10.20.1` | DHCP | DNS, internal HTTPS portal, Internet |
+| HQ | 30 | Servers | `10.10.30.0/24` | `10.10.30.1` | Static | Explicit only |
+| HQ | 40 | IoT | `10.10.40.0/24` | `10.10.40.1` | DHCP/static as needed | Explicit only |
+| HQ | 50 | Guest | `10.10.50.0/24` | `10.10.50.1` | DHCP | Internet only |
+| Branch | 60 | Users-BR | `10.20.60.0/24` | `10.20.60.1` | DHCP | DNS, HQ internal HTTPS portal, Internet |
 | HQ/Branch | 999 | Blackhole | No routed user subnet required | None | None | None |
 | Proxmox | N/A | DMZ | TBD | TBD | Static | Explicit only |
 | Proxmox | N/A | Attacker | TBD | TBD | Static | Lab targets only |
+
+HQ follows the `10.10.x.0/24` convention while the Branch uses `10.20.x.0/24`. This makes the site easy to identify from the IP address and keeps the design simple for later OSPF and ACL work.
 
 ## Naming convention
 
