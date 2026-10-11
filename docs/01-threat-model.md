@@ -2,46 +2,54 @@
 
 ## Protected assets
 
-| ID | Asset | Description |
-|---|---|---|
-| A01 | Network infrastructure | Routers, switches and OPNsense used to provide connectivity and enforce segmentation. |
-| A02 | Administrative access | SSH, AAA and administrator accounts used to manage infrastructure. |
-| A03 | Network configuration | VLANs, ACLs, routing, HSRP, firewall policy and other security-relevant configuration. |
-| A04 | Core network services | DNS, DHCP, NTP, AAA and Syslog services required by the environment. |
-| A05 | Internal business portal | Legitimate HQ-hosted HTTPS service available as `https://portal.corp.lab`; this is not the intentionally vulnerable Juice Shop target. |
-| A06 | Internal user networks | HQ Users and Branch Users networks and their endpoint connectivity. |
-| A07 | Server network | Internal HQ server systems and services. |
-| A08 | Security monitoring | Suricata, Loki, Grafana and Grafana Alloy used for detection and evidence collection. |
-| A09 | DMZ services | Services deliberately placed in the DMZ, including OWASP Juice Shop as an intentionally vulnerable test target. |
-| A10 | Proxmox infrastructure | Proxmox host, virtual bridges, VMs and LXC containers supporting Lab B. |
-| A11 | Security evidence | Sanitized logs, PCAPs, screenshots, test commands and before/after results used to support security claims. |
-| A12 | Configuration repository | GitHub repository and project documentation containing configuration, design decisions and implementation history. |
+- A01 — Network infrastructure: routers, switches and OPNsense
+- A02 — Administrative access: SSH, AAA and administrator identities
+- A03 — Network configuration: VLANs, ACLs, OSPF, HSRP and firewall rules
+- A04 — Core network services: DNS, DHCP, NTP, AAA and Syslog
+- A05 — Internal business portal: `portal.corp.lab`
+- A06 — Internal user networks: HQ Users and Branch Users
+- A07 — Server network: internal HQ servers
+- A08 — Security monitoring: Suricata, Loki, Grafana and Grafana Alloy
+- A09 — DMZ services: OWASP Juice Shop and associated test data
+- A10 — Proxmox infrastructure: host, bridges, VMs and LXCs
+- A11 — Security evidence: logs, PCAPs, screenshots and test results
+- A12 — Configuration repository and project documentation
 
-The internal business portal and OWASP Juice Shop serve different purposes:
-
-- `portal.corp.lab` is a legitimate business application in the HQ server environment and should be protected according to least-privilege rules.
-- OWASP Juice Shop is an intentionally vulnerable application in the DMZ and is used only as an authorized security-testing target.
+`portal.corp.lab` is a normal protected business service hosted in the HQ server environment. OWASP Juice Shop is a separate intentionally vulnerable test target hosted in the DMZ.
 
 ## Threat actors
 
-- External attacker targeting the DMZ
-- Compromised internal workstation
-- Malicious or careless guest/IoT device
-- Unauthorized person connected to an access port
-- Administrator error or leaked credentials
+- T01 — External attacker targeting services exposed in the DMZ
+- T02 — Compromised internal workstation operating from a legitimate user network
+- T03 — Malicious or compromised IoT or Guest device attempting unauthorized inter-zone access
+- T04 — Unauthorized person or device connected to an access port
+- T05 — Administrator error or leaked administrative credentials
+
+A separate malicious-insider actor is intentionally excluded from the current base scope to keep the project focused and reproducible.
 
 ## Trust zones
 
-- Management
-- Users
-- Servers
-- IoT
-- Guest
-- DMZ
-- Attacker/test zone
-- Internet simulation
+- Z01 — Management: administration of network devices, firewalls and servers
+- Z02 — Users: normal business users; HQ Users and Branch Users are separate VLANs/subnets but share the same logical trust level
+- Z03 — Servers: DNS, DHCP, AAA, Syslog, NTP, `portal.corp.lab` and other explicitly approved internal services
+- Z04 — IoT: low-trust devices with tightly restricted access to other internal zones
+- Z05 — Guest: untrusted guest access with Internet-only policy
+- Z06 — DMZ: exposed test services, including OWASP Juice Shop
+- Z07 — Attacker/Test: Kali Linux and other controlled sources of lab test traffic
+- Z08 — Internet Simulation: simulated external network used for NAT, routing and access-control validation
 
 Default policy between zones is deny unless a documented business flow requires access.
+
+Initial examples:
+
+- Users -> Servers: allow only explicitly required services such as DNS and HTTPS to `portal.corp.lab`
+- Users -> Management: deny
+- IoT -> Users: deny
+- IoT -> Management: deny
+- Guest -> Internal zones: deny
+- Guest -> Internet Simulation: allow
+- Attacker/Test -> DMZ: allow only for a defined controlled test
+- DMZ -> Internal zones: deny by default
 
 ## Initial scenarios
 
