@@ -40,26 +40,33 @@ Lab A and Lab B are two separate technical environments within one project.
 
 This separation is an intentional architecture decision, not a missing integration to be added later.
 
-## Initial traffic requirements
+## Approved inter-zone traffic policy — Lab A
 
-The following requirements are approved as the current Phase 0 baseline and will be expanded into a full inter-zone matrix later.
+Default policy between routed trust zones is **deny** unless a documented business flow explicitly requires access.
 
 | Source | Destination | Service | Policy |
 |---|---|---|---|
-| HQ Users | Internal DNS | TCP/UDP 53 | Allow |
-| HQ Users | Internal Portal | TCP 443 | Allow |
-| HQ Users | Management | Any | Deny |
-| HQ Users | Other server services | Any | Deny by default |
-| Branch Users | Internal DNS | TCP/UDP 53 | Allow |
-| Branch Users | Internal Portal in HQ | TCP 443 | Allow |
-| Branch Users | Management | Any | Deny |
-| Branch Users | Other server services | Any | Deny by default |
-| Guest | Internal zones | Any | Deny |
-| Guest | Internet | Required outbound services | Allow |
+| Management | Network devices | SSH | Allow |
+| Management | Servers | Administrative services | Allow |
+| Users-HQ | Internal DNS | TCP/UDP 53 | Allow |
+| Users-HQ | `portal.corp.lab` | TCP 443 | Allow |
+| Users-HQ | Internet Simulation | HTTP/HTTPS and required DNS | Allow |
+| Users-HQ | Management | Any | Deny |
+| Users-HQ | Other server services | Any | Deny by default |
+| Users-BR | Internal DNS | TCP/UDP 53 | Allow |
+| Users-BR | `portal.corp.lab` in HQ | TCP 443 | Allow |
+| Users-BR | Internet Simulation | HTTP/HTTPS and required DNS | Allow |
+| Users-BR | Management | Any | Deny |
+| Users-BR | Other server services | Any | Deny by default |
 | IoT | Management | Any | Deny |
-| IoT | Users | Any | Deny by default |
+| IoT | Users | Any | Deny |
+| IoT | Internet Simulation | Required outbound traffic | Allow |
+| Guest | Internet Simulation | HTTP/HTTPS and required DNS | Allow |
+| Guest | Internal zones | Any | Deny |
+| Servers | Users | New unsolicited connections | Deny by default |
+| VLAN 999 / Blackhole | Any routed destination | Any | Deny / no routed access |
 
-Default policy between trust zones remains deny unless a documented business flow requires access.
+Stateful return traffic for approved sessions is expected where the enforcing platform supports stateful inspection. In Packet Tracer, ACL behavior will be implemented and documented according to the capabilities of the selected Cisco devices.
 
 ## Approved VLAN plan — Lab A
 
