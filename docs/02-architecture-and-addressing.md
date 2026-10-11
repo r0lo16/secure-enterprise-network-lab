@@ -27,6 +27,19 @@ This document will be completed during Phase 0 before any device configuration b
 - Proxmox management currently uses `vmbr0` with `192.168.20.10/24`, gateway `192.168.20.1`
 - Lab B must be designed as a single-NIC architecture using logical isolation through virtual bridges/VLANs/firewall policy as appropriate
 
+## Relationship between Lab A and Lab B
+
+Lab A and Lab B are two separate technical environments within one project.
+
+- Packet Tracer is used to design and validate Cisco L2/L3 architecture and controls.
+- Proxmox is used for real firewall, IDS/IPS, logging and controlled offensive-security tests.
+- There is no planned routed connection, tunnel, bridge or traffic exchange between Packet Tracer and Proxmox.
+- Proxmox is not part of the Packet Tracer topology, and Packet Tracer does not route traffic to the Proxmox environment.
+- The labs are aligned logically and through documentation: common trust-zone concepts, least privilege/default-deny principles, similar access policies and the same baseline -> attack -> detect -> harden -> retest -> evidence methodology.
+- Evidence from each environment is stored in the same project repository but is clearly identified as Lab A or Lab B evidence.
+
+This separation is an intentional architecture decision, not a missing integration to be added later.
+
 ## Initial traffic requirements
 
 The following requirements are approved as the current Phase 0 baseline and will be expanded into a full inter-zone matrix later.
