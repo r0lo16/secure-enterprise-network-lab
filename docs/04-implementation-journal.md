@@ -20,7 +20,7 @@ Record decisions and troubleshooting while the work is fresh.
 
 ## Current status
 
-Planning — Phase 0.
+Lab A topology built and router interfaces enabled. VLAN/IP configuration has not started; the latest saved PKT checkpoint is pending.
 
 No network configuration should start until the requirements, threat model, naming convention, VLAN plan, addressing and acceptance criteria are reviewed.
 
@@ -95,3 +95,31 @@ Updated architecture documentation and corresponding Notion pages.
 
 **Next step:**  
 Continue Phase 0 with device and interface naming conventions.
+
+---
+
+### 2026-10-12 — Lab A / topology and interface bring-up
+
+**Goal:** Build a readable HQ–Branch–ISP topology and verify cabling before VLAN and IP configuration.
+
+**Changes made:**
+- Arranged eight network devices: two 3560 core switches, three 2960 access switches and three 2911 routers. Preserved ten network links and the existing power distribution device.
+- Enabled HQ router Gi0/0–2, Branch router Gi0/0–1 and ISP router Gi0/0.
+- Preserved the actual access-switch ports rather than silently changing cabling.
+
+**Validation performed:** User-supplied CLI outputs from `show interfaces status`, `show cdp neighbors` and `show ip interface brief`.
+- HQ Gi0/0, Gi0/1 and Gi0/2: up/up; CDP confirms CORE-01 Gi0/1, BR Gi0/0 and ISP Gi0/0 respectively.
+- BR Gi0/0 and Gi0/1: up/up. ISP Gi0/0: up/up.
+- ACC-01 Gi0/1 → CORE-01 Fa0/1; Gi0/2 → CORE-02 Fa0/1 (CDP).
+- ACC-02 Fa0/1 → CORE-01 Fa0/2; Fa0/2 → CORE-02 Fa0/2 (CDP); both local ports negotiated 100 Mb/s full duplex.
+- CORE-01 Fa0/23 → CORE-02 Fa0/23 and Fa0/24 → Fa0/24 (CDP).
+- BR Gi0/1 → BR-SW-ACC-01 Fa0/1 is recorded in the decoded project; the switch-side CDP output was not collected.
+- HQ startup-config save confirmed by [OK]. Startup-config saves on BR/ISP have not been evidenced in the conversation.
+
+**Result:** Cabling and router interface bring-up are verified to the extent above. This is not an IP reachability or security acceptance test. Router addresses remain unassigned; VLANs, trunks, EtherChannel, routing and security controls have not been configured in this session.
+
+**Problem and fix:** The PKA container held three network snapshots, two empty, and opened an empty workspace. Extracted the populated network as a standalone PKT and verified devices and links visually in Packet Tracer 9.0.1. Only eight device X/Y coordinates were altered before extraction; the populated network was otherwise preserved.
+
+**Artifact status:** The local `projekt-uporzadkowany.pkt` inspected during this update still contains shutdown router interfaces and predates the CLI bring-up. It is not attached as the latest checkpoint. The current saved PKT is pending.
+
+**Next step:** Save the current project and router configurations, archive the verified PKT, then reconcile the approved VLAN/addressing plan before configuring VLANs and trunks.
