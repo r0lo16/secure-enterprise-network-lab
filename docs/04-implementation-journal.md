@@ -20,7 +20,7 @@ Record decisions and troubleshooting while the work is fresh.
 
 ## Current status
 
-Lab A topology built and router interfaces enabled. VLAN/IP configuration has not started; the verified PKT checkpoint is archived.
+Lab A topology built and router interfaces enabled. VLAN databases have been created on all five switches; checkpoints are archived. Trunks and IP configuration remain next steps.
 
 No network configuration should start until the requirements, threat model, naming convention, VLAN plan, addressing and acceptance criteria are reviewed.
 
@@ -134,3 +134,14 @@ The user saved the verified model as [LabA_01_topologia_sprawdzona.pkt](../labs/
 - Artifact commit: fcc06dfe3f8cd78a033a5a5ece32690715b11d77
 - SHA-256: e58c8cc6e6cce93f0de98fd400bd229f92a9eabd202b8b4267847fd73b210d36
 - No IP reachability/security tests yet: addressing, VLANs, trunks and routing remain next steps.
+
+
+### 2026-10-12 — VLAN databases created
+
+Created VLANs 10 MANAGEMENT, 20 USERS-HQ, 30 SERVERS, 40 IOT, 50 GUEST and 999 BLACKHOLE on both HQ CORE and both HQ ACC switches. Created VLANs 60 USERS-BR and 999 BLACKHOLE on BR-SW-ACC-01.
+
+Validation: user-provided show vlan brief outputs from all five switches; decoded saved PKT and verified each switch's current ENGINE/VLANS database. All expected IDs and names are present. The checkpoint contains 9 devices and 10 links. User CLI outputs show physical ports still in VLAN 1; trunks and endpoint assignments are not part of this step. No IP reachability test performed.
+
+Artifact: [LabA_02_topologia_sprawdzona.pkt](../labs/packet-tracer/LabA_02_topologia_sprawdzona.pkt), preserving the user's filename. Artifact commit: a0404f4cce20669f396b41353241aff01b89ccce. SHA-256: 7bea2d8c9598855123a4142601b3673f7813876fd7faa49da12b87d3d3d40b93.
+
+Next: configure and verify HQ switch trunks, then EtherChannel and subsequent L3 work according to the approved design.
