@@ -20,7 +20,7 @@ Record decisions and troubleshooting while the work is fresh.
 
 ## Current status
 
-Lab A topology built and router interfaces enabled. VLAN/IP configuration has not started; the latest saved PKT checkpoint is pending.
+Lab A topology built and router interfaces enabled. VLAN/IP configuration has not started; the verified PKT checkpoint is archived.
 
 No network configuration should start until the requirements, threat model, naming convention, VLAN plan, addressing and acceptance criteria are reviewed.
 
@@ -123,3 +123,14 @@ Continue Phase 0 with device and interface naming conventions.
 **Artifact status:** The local `projekt-uporzadkowany.pkt` inspected during this update still contains shutdown router interfaces and predates the CLI bring-up. It is not attached as the latest checkpoint. The current saved PKT is pending.
 
 **Next step:** Save the current project and router configurations, archive the verified PKT, then reconcile the approved VLAN/addressing plan before configuring VLANs and trunks.
+
+
+### 2026-10-12 — Verified PKT checkpoint archived
+
+Recovered the six enabled router ports in both running-config and startup-config from the last verified session. Opened the repaired model in Packet Tracer 9.0.1 and checked router interface status and CDP on HQ, BR, ISP and both CORE switches. All six used router interfaces were up/up; CDP confirmed all ten network links, including BR Gi0/1 to BR-SW-ACC-01 Fa0/1. CORE-01 was the VLAN 1 STP root; CORE-02 Fa0/23 was Root FWD and Fa0/24, Fa0/1 and Fa0/2 were Altn BLK. EtherChannel is not configured yet.
+
+The user saved the verified model as [LabA_01_topologia_sprawdzona.pkt](../labs/packet-tracer/LabA_01_topologia_sprawdzona.pkt). Decoded the saved file and confirmed 9 devices (8 network devices plus power distribution), 10 links, and the six enabled ports in both running and startup configuration. This supersedes the earlier pending-artifact status.
+
+- Artifact commit: fcc06dfe3f8cd78a033a5a5ece32690715b11d77
+- SHA-256: e58c8cc6e6cce93f0de98fd400bd229f92a9eabd202b8b4267847fd73b210d36
+- No IP reachability/security tests yet: addressing, VLANs, trunks and routing remain next steps.
