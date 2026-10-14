@@ -145,3 +145,26 @@ Validation: user-provided show vlan brief outputs from all five switches; decode
 Artifact: [LabA_02_topologia_sprawdzona.pkt](../labs/packet-tracer/LabA_02_topologia_sprawdzona.pkt), preserving the user's filename. Artifact commit: a0404f4cce20669f396b41353241aff01b89ccce. SHA-256: 7bea2d8c9598855123a4142601b3673f7813876fd7faa49da12b87d3d3d40b93.
 
 Next: configure and verify HQ switch trunks, then EtherChannel and subsequent L3 work according to the approved design.
+
+
+### 2026-10-14 — Lab A / HQ trunks, EtherChannel and STP
+
+**Goal:** Build the HQ Layer 2 backbone before IP addressing.
+
+**Changes made:**
+- 802.1Q trunks (native VLAN 999, allowed VLANs 10,20,30,40,50) on ACC-01 Gi0/1-2, ACC-02 Fa0/1-2, CORE-01 Fa0/1-2 and CORE-02 Fa0/1-2.
+- LACP EtherChannel Po1 between CORE-01 and CORE-02 (Fa0/23-24), same trunk settings.
+- Rapid PVST+ on the four HQ switches; CORE-01 root primary, CORE-02 root secondary for VLANs 1,10,20,30,40,50.
+
+**Validation performed:** show interfaces trunk (ACC-01, ACC-02, CORE-01, CORE-02), show etherchannel summary (CORE-01, CORE-02), show spanning-tree vlan 10 (CORE-01, ACC-01, ACC-02).
+- All trunks show "trunking" with native VLAN 999.
+- Po1(SU) with Fa0/23(P), Fa0/24(P) on both cores.
+- CORE-01 is root for VLAN 10; each ACC switch has one Root FWD and one Altn BLK uplink.
+
+**Problem encountered:** CDP native VLAN mismatch on ACC-02 Fa0/2 / CORE-02 Fa0/2.
+**Root cause:** CORE-02 Fa0/2 was not yet configured (native VLAN 1).
+**Fix:** Applied the same trunk settings on CORE-02 Fa0/2.
+
+**Not yet verified:** STP output on CORE-02, VLANs other than 10, IP reachability, BR trunk to router.
+**Evidence:** [LabA_03_trunki_stp.pkt] (SHA-256: <uzupełnię po sprawdzeniu pliku>).
+**Next step:** Decide where the VLAN gateways live (CORE-01 SVIs vs HQ router), then addressing and inter-VLAN routing.
