@@ -20,9 +20,9 @@ Record decisions and troubleshooting while the work is fresh.
 
 ## Current status
 
-Lab A topology built and router interfaces enabled. VLAN databases have been created on all five switches; checkpoints are archived. Trunks and IP configuration remain next steps.
+As of2026-10-18, Lab A HQ–Branch routing/PAT, DHCP/DNS/HTTPS, management SSH and stages15–18 hardening are operational to the evidence levels in [the current report](05-lab-a-hardening-status.md). Control attack/retests, AAA, final acceptance and Lab B remain open.
 
-No network configuration should start until the requirements, threat model, naming convention, VLAN plan, addressing and acceptance criteria are reviewed.
+Historical entries below retain the state known at their date; the dated current report supersedes their old next-step lists.
 
 ---
 
@@ -168,3 +168,20 @@ Next: configure and verify HQ switch trunks, then EtherChannel and subsequent L3
 **Not yet verified:** STP output on CORE-02, VLANs other than 10, IP reachability, BR trunk to router.
 **Evidence:** [LabA_03_trunki_stp.pkt] (SHA-256: <uzupełnię po sprawdzeniu pliku>).
 **Next step:** Decide where the VLAN gateways live (CORE-01 SVIs vs HQ router), then addressing and inter-VLAN routing.
+
+
+### 2026-10-14–15 — HQ/Branch functional baseline
+
+Built SVI/HSRP, Guest ACL, VLAN901 core transit, Branch VLAN60 and routed WAN, OSPF area0, default route and PAT with ISP loopback198.51.100.10. Operator supplied adjacency/ping/NAT results and reported end-to-end connectivity. HSRP priority-change test passed; SVI-shutdown behavior was inconclusive and does not prove a simulator defect. No full-core WAN HA claim.
+
+### 2026-10-15–18 — Stages14–18 / DHCP, HTTPS, management and hardening
+
+**Changes:** Central DHCP/relays and Guest DNS exception; distinct Admin/Users hosts; SSH v2 and source restrictions on seven business devices; unused-port parking/shutdown; access-layer snooping and five fixed-MAC Port Security bindings; routed zone ACLs; server-based Syslog/NTP.
+
+**Evidence:** Offline stage14 inspection plus operator CLI/reports and screenshots. [Current report](05-lab-a-hardening-status.md), [test matrix](03-test-plan.md), [exact CLI excerpts](../evidence/lab-a-2026-10-18/README.md).
+
+**Troubleshooting:** SSH/configuration-mode mistakes were corrected without changing passwords. CORE-01 rejected logging trap informational; package18 v2 preserves the existing severity. NTP CORE-02 transitioned from never-updated to synchronized with no ACL rewrite. Final Syslog screenshot confirms all seven sources after a controlled description-change message on CORE-01.
+
+**Limitations:** NTP references laboratory2026-10-16. Remaining five NTP clients are operator-reported, not independently supplied per-device CLI. New portal.corp.lab alias/test, checkpoint18 persistence and final port-description restoration are not independently evidenced. No raw PKT/credentials are included. Attack/retest scenarios and AAA have not been completed.
+
+**Next:** Save/check latest checkpoint, control-effectiveness tests, post-ACL failover and approved-scope reconciliation, then automation and Lab B. No GNS3 migration was performed.

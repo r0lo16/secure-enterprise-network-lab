@@ -1,0 +1,7 @@
+enable
+configure terminal
+interface gigabitEthernet0/1
+no ip access-group LABA-BRANCH-IN in
+exit
+no ip access-list extended LABA-BRANCH-IN
+end

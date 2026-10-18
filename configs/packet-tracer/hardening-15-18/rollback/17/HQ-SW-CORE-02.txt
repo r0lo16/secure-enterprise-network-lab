@@ -1,0 +1,23 @@
+enable
+configure terminal
+interface vlan 10
+no ip access-group LABA-MGMT-IN in
+exit
+interface vlan 20
+no ip access-group LABA-USERS-IN in
+exit
+interface vlan 30
+no ip access-group LABA-SERVERS-IN in
+exit
+interface vlan 40
+no ip access-group LABA-IOT-IN in
+exit
+interface vlan 50
+ip access-group GUEST-IN in
+exit
+no ip access-list extended LABA-MGMT-IN
+no ip access-list extended LABA-USERS-IN
+no ip access-list extended LABA-SERVERS-IN
+no ip access-list extended LABA-IOT-IN
+no ip access-list extended LABA-GUEST-IN
+end

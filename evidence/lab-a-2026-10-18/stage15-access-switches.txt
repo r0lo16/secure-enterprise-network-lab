@@ -1,0 +1,129 @@
+HQ-SW-ACC-02#show access-lists SSH-MGMT
+Standard IP access list SSH-MGMT
+    permit host 10.10.10.10 (2 match(es))
+    deny any (16 match(es))
+
+HQ-SW-ACC-02#show running-config | section line vty
+line vty 0 4
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+line vty 5 15
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+HQ-SW-ACC-02#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    trunk      a-full  a-100 10/100BaseTX
+Fa0/2                        connected    trunk      a-full  a-100 10/100BaseTX
+Fa0/3     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/4     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/5     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/6     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/7     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/8     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/9     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/10    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/11    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/12    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/13    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/14    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/15    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/16    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/17    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/18    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/19    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/20    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/21    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+HQ-SW-ACC-02#``
+
+
+
+BR-SW-ACC-01#enable
+BR-SW-ACC-01#show access-lists SSH-MGMT
+Standard IP access list SSH-MGMT
+    permit host 10.10.10.10 (2 match(es))
+    deny any (32 match(es))
+
+BR-SW-ACC-01#show running-config | section line vty
+line vty 0 4
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+line vty 5 15
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+BR-SW-ACC-01#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1     TO-BR-RTR-EDGE-01  connected    60         a-full  a-100 10/100BaseTX
+Fa0/2     BR-PC-01           connected    60         a-full  a-100 10/100BaseTX
+Fa0/3     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/4     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/5     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/6     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/7     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/8     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/9     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/10    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/11    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/12    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/13    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/14    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/15    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/16    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/17    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/18    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/19    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/20    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/21    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+
+BR-SW-ACC-01#``
+
+
+HQ-SW-ACC-01#enable
+HQ-SW-ACC-01#show access-lists SSH-MGMT
+Standard IP access list SSH-MGMT
+    permit host 10.10.10.10 (3 match(es))
+    deny any (16 match(es))
+
+HQ-SW-ACC-01#show running-config | section line vty
+line vty 0 4
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+line vty 5 15
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+HQ-SW-ACC-01#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/2     HQ-SRV-01          connected    30         a-full  a-100 10/100BaseTX
+Fa0/3     HQ-PC-GUEST-01     connected    50         a-full  a-100 10/100BaseTX
+Fa0/4     HQ-PC-ADMIN        connected    10         a-full  a-100 10/100BaseTX
+Fa0/5     HQ-PC-USERS        connected    20         a-full  a-100 10/100BaseTX
+Fa0/6     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/7     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/8     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/9     UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/10    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/11    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/12    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/13    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/14    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/15    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/16    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/17    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/18    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/19    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/20    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+Fa0/21    UNUSED-BLACKHOLE   disabled 999        auto    auto  10/100BaseTX
+
+HQ-SW-ACC-01#``

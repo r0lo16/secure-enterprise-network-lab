@@ -1,0 +1,129 @@
+enable
+configure terminal
+interface FastEthernet0/3
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/4
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/5
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/6
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/7
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/8
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/9
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/10
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/11
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/12
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/13
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/14
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/15
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/16
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/17
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/18
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/19
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/20
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/21
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface FastEthernet0/22
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+interface GigabitEthernet0/2
+no description
+no switchport access vlan
+no switchport mode
+no shutdown
+exit
+end

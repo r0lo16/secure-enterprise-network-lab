@@ -1,0 +1,7 @@
+enable
+configure terminal
+service timestamps log datetime msec
+logging on
+logging 10.10.30.10
+ntp server 10.10.30.10
+end

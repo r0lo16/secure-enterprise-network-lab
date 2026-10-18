@@ -1,0 +1,25 @@
+enable
+configure terminal
+ip access-list standard SSH-MGMT
+permit host 10.10.10.10
+deny any
+exit
+line vty 0 15
+access-class SSH-MGMT in
+exit
+vlan 999
+name BLACKHOLE
+exit
+interface range FastEthernet0/3 - 24
+description UNUSED-BLACKHOLE
+switchport mode access
+switchport access vlan 999
+shutdown
+exit
+interface range GigabitEthernet0/1 - 2
+description UNUSED-BLACKHOLE
+switchport mode access
+switchport access vlan 999
+shutdown
+exit
+end

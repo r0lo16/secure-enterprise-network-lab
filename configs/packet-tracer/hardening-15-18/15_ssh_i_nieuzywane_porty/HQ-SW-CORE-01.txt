@@ -1,0 +1,18 @@
+enable
+configure terminal
+vlan 999
+name BLACKHOLE
+exit
+interface range FastEthernet0/3 - 22
+description UNUSED-BLACKHOLE
+switchport mode access
+switchport access vlan 999
+shutdown
+exit
+interface GigabitEthernet0/2
+description UNUSED-BLACKHOLE
+switchport mode access
+switchport access vlan 999
+shutdown
+exit
+end

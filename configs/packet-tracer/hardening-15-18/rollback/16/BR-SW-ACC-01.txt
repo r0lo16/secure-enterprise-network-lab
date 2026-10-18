@@ -1,0 +1,16 @@
+enable
+configure terminal
+no ip dhcp snooping
+no ip dhcp snooping vlan 60
+ip dhcp snooping information option
+interface FastEthernet0/1
+no ip dhcp snooping trust
+exit
+interface FastEthernet0/2
+no switchport port-security
+no switchport port-security mac-address 0001.97e9.7db0
+no switchport port-security violation
+no switchport port-security maximum
+no ip dhcp snooping limit rate
+exit
+end

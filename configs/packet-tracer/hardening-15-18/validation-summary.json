@@ -1,0 +1,20 @@
+{
+  "updated": "2026-10-18",
+  "source_checkpoint": "LabA_14_ssh_mgmt_acl_partial.pkt",
+  "source_sha256": "2384e7a554b033f3ed8b0272efc055dedc612bab56cfdc8bcec37e37d326d58f",
+  "packet_tracer_version": "9.0.1.0858",
+  "device_objects": 14,
+  "links": 15,
+  "ios_configs": 8,
+  "running_equals_startup_at_stage14": true,
+  "source_unchanged": true,
+  "apply_files": 18,
+  "rollback_files": 18,
+  "acl_logical_model_checks": 95,
+  "acl_logical_model_passed": 95,
+  "parser_and_runtime_emulation": false,
+  "stage18_full_snapshot_inspected": false,
+  "trap_severity_configuration_omitted_in_v2": true,
+  "controlled_attack_retests": "pending",
+  "notice": "Static checks and subsequent operator functional evidence are distinct; no complete security acceptance or CI claim."
+}

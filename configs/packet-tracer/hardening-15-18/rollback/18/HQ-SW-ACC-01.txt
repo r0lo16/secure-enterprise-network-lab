@@ -1,0 +1,6 @@
+enable
+configure terminal
+no logging 10.10.30.10
+no ntp server 10.10.30.10
+no service timestamps log datetime msec
+end

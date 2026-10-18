@@ -1,0 +1,99 @@
+enable
+configure terminal
+ip access-list extended LABA-MGMT-IN
+permit udp host 10.10.10.2 host 224.0.0.2 eq 1985
+permit udp host 10.10.10.3 host 224.0.0.2 eq 1985
+permit ip host 10.10.10.10 any
+permit udp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq 514
+permit udp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq 123
+permit udp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq 53
+permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq 53
+permit tcp 10.10.10.0 0.0.0.255 host 10.10.10.10 established
+permit icmp 10.10.10.0 0.0.0.255 host 10.10.10.10 echo-reply
+deny ip any any
+exit
+ip access-list extended LABA-USERS-IN
+permit udp host 10.10.20.2 host 224.0.0.2 eq 1985
+permit udp host 10.10.20.3 host 224.0.0.2 eq 1985
+permit udp any eq 68 any eq 67
+permit udp 10.10.20.0 0.0.0.255 host 10.10.30.10 eq 53
+permit tcp 10.10.20.0 0.0.0.255 host 10.10.30.10 eq 53
+permit icmp 10.10.20.0 0.0.0.255 host 10.10.20.1 echo
+permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.10 established
+permit icmp 10.10.20.0 0.0.0.255 host 10.10.10.10 echo-reply
+permit tcp 10.10.20.0 0.0.0.255 host 10.10.30.10 eq 443
+deny ip any 10.0.0.0 0.255.255.255
+deny ip any 172.16.0.0 0.15.255.255
+deny ip any 192.168.0.0 0.0.255.255
+deny ip any 169.254.0.0 0.0.255.255
+deny ip any 203.0.113.0 0.0.0.3
+permit icmp 10.10.20.0 0.0.0.255 host 198.51.100.10 echo
+permit tcp 10.10.20.0 0.0.0.255 any eq 80
+permit tcp 10.10.20.0 0.0.0.255 any eq 443
+deny ip any any
+exit
+ip access-list extended LABA-SERVERS-IN
+permit udp host 10.10.30.2 host 224.0.0.2 eq 1985
+permit udp host 10.10.30.3 host 224.0.0.2 eq 1985
+permit udp host 10.10.30.10 eq 53 10.10.10.0 0.0.0.255
+permit tcp host 10.10.30.10 eq 53 10.10.10.0 0.0.0.255 established
+permit udp host 10.10.30.10 eq 53 10.10.20.0 0.0.0.255
+permit tcp host 10.10.30.10 eq 53 10.10.20.0 0.0.0.255 established
+permit udp host 10.10.30.10 eq 53 10.10.40.0 0.0.0.255
+permit tcp host 10.10.30.10 eq 53 10.10.40.0 0.0.0.255 established
+permit udp host 10.10.30.10 eq 53 10.10.50.0 0.0.0.255
+permit tcp host 10.10.30.10 eq 53 10.10.50.0 0.0.0.255 established
+permit udp host 10.10.30.10 eq 53 10.20.60.0 0.0.0.255
+permit tcp host 10.10.30.10 eq 53 10.20.60.0 0.0.0.255 established
+permit tcp host 10.10.30.10 eq 443 10.10.10.0 0.0.0.255 established
+permit tcp host 10.10.30.10 eq 443 10.10.20.0 0.0.0.255 established
+permit tcp host 10.10.30.10 eq 443 10.20.60.0 0.0.0.255 established
+permit udp host 10.10.30.10 eq 123 10.0.0.0 0.255.255.255
+permit tcp host 10.10.30.10 host 10.10.10.10 established
+permit icmp host 10.10.30.10 host 10.10.10.10 echo-reply
+deny ip any any
+exit
+ip access-list extended LABA-IOT-IN
+permit udp host 10.10.40.2 host 224.0.0.2 eq 1985
+permit udp host 10.10.40.3 host 224.0.0.2 eq 1985
+permit udp 10.10.40.0 0.0.0.255 host 10.10.30.10 eq 53
+permit tcp 10.10.40.0 0.0.0.255 host 10.10.30.10 eq 53
+permit udp 10.10.40.0 0.0.0.255 host 10.10.30.10 eq 123
+permit tcp 10.10.40.0 0.0.0.255 host 10.10.10.10 established
+permit icmp 10.10.40.0 0.0.0.255 host 10.10.10.10 echo-reply
+deny ip any any
+exit
+ip access-list extended LABA-GUEST-IN
+permit udp host 10.10.50.2 host 224.0.0.2 eq 1985
+permit udp host 10.10.50.3 host 224.0.0.2 eq 1985
+permit udp any eq 68 any eq 67
+permit udp 10.10.50.0 0.0.0.255 host 10.10.30.10 eq 53
+permit tcp 10.10.50.0 0.0.0.255 host 10.10.30.10 eq 53
+permit icmp 10.10.50.0 0.0.0.255 host 10.10.50.1 echo
+permit icmp 10.10.50.0 0.0.0.255 host 10.10.10.10 echo-reply
+deny ip any 10.0.0.0 0.255.255.255
+deny ip any 172.16.0.0 0.15.255.255
+deny ip any 192.168.0.0 0.0.255.255
+deny ip any 169.254.0.0 0.0.255.255
+deny ip any 203.0.113.0 0.0.0.3
+permit icmp 10.10.50.0 0.0.0.255 host 198.51.100.10 echo
+permit tcp 10.10.50.0 0.0.0.255 any eq 80
+permit tcp 10.10.50.0 0.0.0.255 any eq 443
+deny ip any any
+exit
+interface vlan 10
+ip access-group LABA-MGMT-IN in
+exit
+interface vlan 20
+ip access-group LABA-USERS-IN in
+exit
+interface vlan 30
+ip access-group LABA-SERVERS-IN in
+exit
+interface vlan 40
+ip access-group LABA-IOT-IN in
+exit
+interface vlan 50
+ip access-group LABA-GUEST-IN in
+exit
+end

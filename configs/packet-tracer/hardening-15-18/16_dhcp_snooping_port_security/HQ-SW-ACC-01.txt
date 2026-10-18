@@ -1,0 +1,52 @@
+enable
+configure terminal
+ip dhcp snooping
+ip dhcp snooping vlan 10,20,30,40,50
+no ip dhcp snooping information option
+interface GigabitEthernet0/1
+ip dhcp snooping trust
+exit
+interface GigabitEthernet0/2
+ip dhcp snooping trust
+exit
+interface FastEthernet0/2
+no ip dhcp snooping trust
+ip dhcp snooping limit rate 15
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address 00d0.97c2.e8ce
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+interface FastEthernet0/3
+no ip dhcp snooping trust
+ip dhcp snooping limit rate 15
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address 0090.2b12.c476
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+interface FastEthernet0/4
+no ip dhcp snooping trust
+ip dhcp snooping limit rate 15
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address 0001.c747.5e03
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+interface FastEthernet0/5
+no ip dhcp snooping trust
+ip dhcp snooping limit rate 15
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address 0001.42c5.c19d
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+end

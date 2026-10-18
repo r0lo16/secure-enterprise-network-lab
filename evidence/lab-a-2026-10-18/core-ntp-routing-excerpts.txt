@@ -1,0 +1,43 @@
+Selected exact lines from operator-supplied CLI; omitted lines are not reconstructed.
+Collection/update date:2026-10-18; device laboratory date:2026-10-16.
+
+HQ-SW-CORE-01#show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.30.10
+reference time is EE505319.000001D0 (22:39:21.464 UTC Fri Oct 16 2026)
+
+HQ-SW-CORE-01#show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.30.10   127.127.1.1     1    6        16      37     0.00           1.00              0.12
+
+HQ-SW-CORE-01#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+3.3.3.3           1   FULL/DR         00:00:37    10.255.0.6      GigabitEthernet0/1
+2.2.2.2           1   FULL/DR         00:00:37    10.255.0.10     Vlan901
+
+HQ-SW-CORE-01#show etherchannel summary
+1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P)
+
+HQ-SW-CORE-02#show running-config | include ntp
+ntp server 10.10.30.10
+
+HQ-SW-CORE-02#show ntp associations
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.10.30.10   127.127.1.1     1    12       16      7      0.00           2.00              0.12
+
+HQ-SW-CORE-02#show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.30.10
+reference time is EE5053B9.000000D5 (22:42:1.213 UTC Fri Oct 16 2026)
+
+HQ-SW-CORE-01(config)#logging trap informational
+                                   ^
+% Invalid input detected at '^' marker.
+
+HQ-SW-CORE-01#show logging
+    Trap logging: level informational, 61 message lines logged
+        Logging to 10.10.30.10  (udp port 514,  audit disabled,
+             authentication disabled, encryption disabled, link up),
+             2 message lines logged,
+
+HQ-SW-CORE-01(config-if)#description UNUSED-BLACKHOLE-SYSLOG-TEST
+HQ-SW-CORE-01(config-if)#end
+*Oct 16, 22:43:44.4343: SYS-5-CONFIG_I: Configured from console by console

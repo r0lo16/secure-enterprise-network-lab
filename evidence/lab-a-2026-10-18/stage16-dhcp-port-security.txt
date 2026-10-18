@@ -1,0 +1,221 @@
+BR-PC-01
+C:\>ipconfig /all
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.97E9.7DB0
+   Link-local IPv6 Address.........: FE80::201:97FF:FEE9:7DB0
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.20.60.22
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.20.60.1
+   DHCP Servers....................: 10.255.0.1
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-50-91-99-AB-00-01-97-E9-7D-B0
+   DNS Servers.....................: ::
+                                     10.10.30.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0002.4A1E.DD97
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-50-91-99-AB-00-01-97-E9-7D-B0
+   DNS Servers.....................: ::
+                                     10.10.30.10
+
+
+C:\>ping internet.lab.test
+
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>
+
+HQ-PC-USER
+
+
+C:\>ipconfig /all
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.42C5.C19D
+   Link-local IPv6 Address.........: FE80::201:42FF:FEC5:C19D
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.20.22
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.20.1
+   DHCP Servers....................: 10.255.0.6
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-87-E0-D7-03-00-01-42-C5-C1-9D
+   DNS Servers.....................: ::
+                                     10.10.30.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.FFA5.0DEB
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-87-E0-D7-03-00-01-42-C5-C1-9D
+   DNS Servers.....................: ::
+                                     10.10.30.10
+
+
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>ping internet.lab.test
+
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+PC-PT gues
+
+C:\>ipconfig /all
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.2B12.C476
+   Link-local IPv6 Address.........: FE80::290:2BFF:FE12:C476
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.50.22
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.50.1
+   DHCP Servers....................: 10.255.0.6
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-BB-B1-09-76-00-90-2B-12-C4-76
+   DNS Servers.....................: ::
+                                     10.10.30.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.0CA3.338A
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-BB-B1-09-76-00-90-2B-12-C4-76
+   DNS Servers.....................: ::
+                                     10.10.30.10
+
+
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>
+C:\>ping internet.lab.test
+
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time=1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+Reply from 198.51.100.10: bytes=32 time<1ms TTL=253
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
+
+C:\>
+
+
+HQ-SW-ACC-01#enable
+HQ-SW-ACC-01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  -----------------
+00:01:42:C5:C1:9D   10.10.20.22      0           dhcp-snooping  20    FastEthernet0/5
+00:90:2B:12:C4:76   10.10.50.22      0           dhcp-snooping  50    FastEthernet0/3
+Total number of bindings: 2
+HQ-SW-ACC-01#show port-security
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/2        1          1                 0         Restrict
+        Fa0/3        1          1                 0         Restrict
+        Fa0/4        1          1                 0         Restrict
+        Fa0/5        1          1                 0         Restrict
+----------------------------------------------------------------------
+HQ-SW-ACC-01#
+
+
+BR-SW-ACC-01#
+BR-SW-ACC-01#enable
+BR-SW-ACC-01#show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  -----------------
+00:01:97:E9:7D:B0   10.20.60.22      86400       dhcp-snooping  60    FastEthernet0/2
+Total number of bindings: 1
+BR-SW-ACC-01#show port-security
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/2        1          1                 0         Restrict
+----------------------------------------------------------------------
+BR-SW-ACC-01#

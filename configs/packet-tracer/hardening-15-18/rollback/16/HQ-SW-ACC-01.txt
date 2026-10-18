@@ -1,0 +1,40 @@
+enable
+configure terminal
+no ip dhcp snooping
+no ip dhcp snooping vlan 10,20,30,40,50
+ip dhcp snooping information option
+interface GigabitEthernet0/1
+no ip dhcp snooping trust
+exit
+interface GigabitEthernet0/2
+no ip dhcp snooping trust
+exit
+interface FastEthernet0/2
+no switchport port-security
+no switchport port-security mac-address 00d0.97c2.e8ce
+no switchport port-security violation
+no switchport port-security maximum
+no ip dhcp snooping limit rate
+exit
+interface FastEthernet0/3
+no switchport port-security
+no switchport port-security mac-address 0090.2b12.c476
+no switchport port-security violation
+no switchport port-security maximum
+no ip dhcp snooping limit rate
+exit
+interface FastEthernet0/4
+no switchport port-security
+no switchport port-security mac-address 0001.c747.5e03
+no switchport port-security violation
+no switchport port-security maximum
+no ip dhcp snooping limit rate
+exit
+interface FastEthernet0/5
+no switchport port-security
+no switchport port-security mac-address 0001.42c5.c19d
+no switchport port-security violation
+no switchport port-security maximum
+no ip dhcp snooping limit rate
+exit
+end

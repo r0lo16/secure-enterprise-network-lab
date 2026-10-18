@@ -1,0 +1,12 @@
+enable
+configure terminal
+no ip dhcp snooping
+no ip dhcp snooping vlan 10,20,30,40,50
+ip dhcp snooping information option
+interface FastEthernet0/1
+no ip dhcp snooping trust
+exit
+interface FastEthernet0/2
+no ip dhcp snooping trust
+exit
+end

@@ -1,0 +1,26 @@
+enable
+configure terminal
+ip access-list extended LABA-BRANCH-IN
+permit udp any eq 68 any eq 67
+permit udp 10.20.60.0 0.0.0.255 host 10.10.30.10 eq 53
+permit tcp 10.20.60.0 0.0.0.255 host 10.10.30.10 eq 53
+permit icmp 10.20.60.0 0.0.0.255 host 10.20.60.1 echo
+permit tcp 10.20.60.0 0.0.0.255 host 10.10.10.10 established
+permit icmp 10.20.60.0 0.0.0.255 host 10.10.10.10 echo-reply
+permit tcp 10.20.60.0 0.0.0.255 host 10.10.30.10 eq 443
+permit udp host 10.20.60.2 host 10.10.30.10 eq 514
+permit udp host 10.20.60.2 host 10.10.30.10 eq 123
+deny ip any 10.0.0.0 0.255.255.255
+deny ip any 172.16.0.0 0.15.255.255
+deny ip any 192.168.0.0 0.0.255.255
+deny ip any 169.254.0.0 0.0.255.255
+deny ip any 203.0.113.0 0.0.0.3
+permit icmp 10.20.60.0 0.0.0.255 host 198.51.100.10 echo
+permit tcp 10.20.60.0 0.0.0.255 any eq 80
+permit tcp 10.20.60.0 0.0.0.255 any eq 443
+deny ip any any
+exit
+interface gigabitEthernet0/1
+ip access-group LABA-BRANCH-IN in
+exit
+end
