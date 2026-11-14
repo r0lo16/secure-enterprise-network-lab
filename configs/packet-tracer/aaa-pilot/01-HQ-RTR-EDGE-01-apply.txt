@@ -1,0 +1,13 @@
+enable
+configure terminal
+aaa new-model
+aaa authentication login SSH-LOCAL local
+aaa authorization exec SSH-LOCAL local
+line vty 0 4
+login authentication SSH-LOCAL
+authorization exec SSH-LOCAL
+transport input ssh
+access-class SSH-MGMT in
+end
+show running-config | include aaa
+show running-config | section line vty

@@ -15,7 +15,7 @@ Every security claim must be supported by repeatable evidence.
 
 | ID | Scenario | Baseline result | Detection expected | Mitigation | Retest result | Evidence path | Status |
 |---|---|---|---|---|---|---|---|
-| PT-L2-01 | Rogue DHCP | TBD | Switch/client symptoms | DHCP Snooping | TBD | `evidence/pt-l2-01/` | Planned |
+| PT-L2-01 | Rogue DHCP | No accepted baseline | Switch/client symptoms | DHCP Snooping | Not accepted | [Current notes](../evidence/lab-a-2026-11-14/README.md) | Deferred |
 | PT-L2-02 | STP root takeover | TBD | Root/topology change | BPDU Guard/root controls | TBD | `evidence/pt-l2-02/` | Planned |
 | PT-L2-03 | MAC flooding | TBD | MAC/port anomaly | Port Security | TBD | `evidence/pt-l2-03/` | Planned |
 | PVE-01 | Port scan | TBD | Suricata/firewall log | Zone policy | TBD | `evidence/pve-01/` | Planned |
@@ -32,7 +32,9 @@ Every security claim must be supported by repeatable evidence.
 - Preserve commands, inputs, expected results and actual results.
 
 
-## Functional and control-configuration results — 2026-10-18
+## Historical functional/control snapshot — 2026-10-18
+
+The following rows preserve evidence available on that date. The dated 2026-11-14 update below supersedes pending statuses where explicitly stated; it does not retroactively change the original results.
 
 | ID | Test | Evidence level | Result / limitation |
 |---|---|---|---|
@@ -57,3 +59,30 @@ These rows do not close the offensive scenario matrix above. A successful lease 
 The HQ snooping lease field displayed 0 seconds while Branch displayed86400; clients worked, but binding retention/relearning after renewal/reload still needs checking. Static Admin/server hosts are not expected in the dynamic binding table.
 
 See [evidence and exact CLI](../evidence/lab-a-2026-10-18/README.md) and [remaining acceptance work](05-lab-a-hardening-status.md#remaining-work).
+
+## Acceptance update — 2026-11-14
+
+Evidence labels: **CLI** = supplied text; **image** = inspected conversation screenshot (not uploaded); **offline** = authenticated file/XML comparison, not runtime; **reported** = operator confirmation.
+
+| ID | Check | Result and evidence level | Boundary |
+|---|---|---|---|
+| PT-19-MAC | Unauthorized replacement PC on ACC-01 Fa0/5 | CLI: maximum1, restrict, Secure-up, foreign source MAC, violation count0→2; foreign PC ping failed | MAC admission check, NOT a full MAC-flooding attack |
+| PT-19-RESTORE | Original Users host reconnected | Reported: gateway and Internet reachability restored | No new post-restore packet capture |
+| PT-20-BPDU | Temporary switch on ACC-01 Fa0/6 | CLI: err-disabled; image: BLOCK_BPDUGUARD and ERR_DISABLE reception | Does NOT prove successful STP root takeover |
+| PT-20-CLEANUP | Remove test link / park port | CLI: Fa0/6 disabled/VLAN999; actual Users/Admin/server and uplinks remain connected | Test configuration is not carried forward as a production endpoint |
+| PT-21-RECOVERY | Compare working19 / failing21 | Offline: eight shared IOS running/startup sets match; same15 links; inspected server settings match | Root cause unknown; runtime-safe status of19 is operator-reported |
+| PT-22-HSRP-END | Restore normal HSRP roles | CLI: CORE-01 Active110, CORE-02 Standby100, all five VLANs | No direct CLI of the temporary CORE-02 Active instant supplied |
+| PT-22-HSRP-RETEST | VLAN50 priority-change experiment after final ACLs | Reported performed under guided procedure; later collective service checklist confirmed | No before/after ACL-counter pair or direct takeover snapshot; not full-core/WAN HA |
+| PT-22-ACL | CORE-02 Guest enforcement | CLI: VIP echo4, simulated-Internet echo4, DNS UDP1, private10/8 deny757 | Accumulated hits, NOT a measured per-test counter delta |
+| PT-22-CORE | OSPF, LACP, CORE-01 NTP | CLI: two neighbors FULL; Po1(SU), two(P); stratum2/ref10.10.30.10 | NTP reference is laboratory2026-10-18, not current real-world date |
+| PT-22-DHCP | Router DHCP allocation table | Image transcription: HQ Users10.10.20.22, Guest10.10.50.22, Branch10.20.60.22 | Does not independently prove fresh DHCP renewal at this moment |
+| PT-22-PAT | HQ Users → ISP loopback | CLI: four ICMP translations20.22→203.0.113.1 toward198.51.100.10, correct inside/outside | Fresh evidence for HQ Users; Branch/Guest service acceptance separately reported |
+| PT-22-SERVICES | Users/Branch Internet-by-name + HTTPS; Guest Internet/portal denial; Admin SSH CORE-01/Branch switch | Collectively reported working by operator | No new per-endpoint application screenshots or individual transcripts supplied |
+| PT-22-REOPEN | New stage22 save reopens | Covered by operator's collective confirmation | Current stage22 binary/path/hash not independently inspected |
+| PT-23-AAA | Named local login/EXEC lists on HQ edge only | **Instructions ready / results pending** | No configuration application, bad-password rejection, privilege15 or persistence PASS claimed |
+| PT-L2-01 | Rogue DHCP blocking | **Deferred / not accepted** | Single request-failed observation lacks accepted A/B/C controls |
+
+The PT-L2-02 full root-takeover and PT-L2-03 full MAC-flooding rows remain planned. The two narrower admission/guard checks above must not be used to mark those broader attacks complete.
+
+Next acceptance: the [guarded local AAA pilot](../configs/packet-tracer/aaa-pilot/README.md) and final checkpoint review. [Current report](06-lab-a-progress-2026-11-14.md) / [evidence](../evidence/lab-a-2026-11-14/README.md).
+

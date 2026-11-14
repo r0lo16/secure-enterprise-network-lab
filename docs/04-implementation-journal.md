@@ -20,7 +20,7 @@ Record decisions and troubleshooting while the work is fresh.
 
 ## Current status
 
-As of2026-10-18, Lab A HQ–Branch routing/PAT, DHCP/DNS/HTTPS, management SSH and stages15–18 hardening are operational to the evidence levels in [the current report](05-lab-a-hardening-status.md). Control attack/retests, AAA, final acceptance and Lab B remain open.
+As of2026-11-14, Lab A is operational and in final acceptance. Narrow foreign-MAC and BPDU-Guard tests are evidenced; project recovery uses working checkpoint19, with final HSRP/routing/PAT results supplied and services/reopening reported. The current task is the guarded local AAA pilot on HQ-RTR-EDGE-01: instructions are ready, execution results are pending. Rogue DHCP is deferred. See the [current progress report](06-lab-a-progress-2026-11-14.md); full attack coverage, scope/evidence gaps, Lab B and CI remain unfinished.
 
 Historical entries below retain the state known at their date; the dated current report supersedes their old next-step lists.
 
@@ -185,3 +185,20 @@ Built SVI/HSRP, Guest ACL, VLAN901 core transit, Branch VLAN60 and routed WAN, O
 **Limitations:** NTP references laboratory2026-10-16. Remaining five NTP clients are operator-reported, not independently supplied per-device CLI. New portal.corp.lab alias/test, checkpoint18 persistence and final port-description restoration are not independently evidenced. No raw PKT/credentials are included. Attack/retest scenarios and AAA have not been completed.
 
 **Next:** Save/check latest checkpoint, control-effectiveness tests, post-ACL failover and approved-scope reconciliation, then automation and Lab B. No GNS3 migration was performed.
+
+### 2026-11-14 — Consolidated progress / recovery, controls and final acceptance
+
+**Goal:** Record the work since the stage18 snapshot and the actual current task without treating planned steps as completed tests.
+
+**Evidence added:** Port Security restrict violation0→2 with a replacement host; BPDU Guard err-disabled plus server log observations and port cleanup; restored HSRP roles on both CORE, OSPF FULL, LACP and CORE-01 NTP; DHCP screenshot and fresh HQ Users PAT CLI. Operator collectively confirmed latest services, management access and stage22 reopening.
+
+**Recovery:** Packet Tracer9.0.1.0858 crashed opening20/21. Preference reset, reinstall/restart did not establish the cause. The operator identified checkpoint19 as working. Offline comparison showed identical shared IOS configurations (running and startup), logical cabling and inspected server-service settings between19 and21. Working from a byte-identical19 copy avoids rebuilding those settings. No specific faulty device/object and no simulator fix are claimed;19/21 differ in extra test objects and other saved state.
+
+**Decision:** Do not copy objects from the failing save into the recovered base. Defer the rogue-DHCP experiment rather than turn a request-failed symptom into a PASS. Reduce repeated checks and batch the remaining work.
+
+**Current task:** Stage23 local AAA pilot, named SSH-LOCAL login and EXEC authorization on HQ edge VTY0–4, existing account/SSH source restriction retained, guarded by an open local console and rollback. This is not centralized AAA/accounting. No application/test results have been received yet.
+
+**Next:** Receive pilot results and final PKT path; inspect the actual final save and distinguish runtime results from operator reports; reconcile remaining scope limitations before any final acceptance claim. Lab B remains separate.
+
+**Evidence:** [New notes and excerpts](../evidence/lab-a-2026-11-14/README.md), [matrix](03-test-plan.md), [AAA procedure](../configs/packet-tracer/aaa-pilot/README.md).
+

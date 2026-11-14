@@ -16,3 +16,8 @@ Large packet captures, disk images and secrets must not be committed.
 ## Lab A update — 2026-10-18
 
 [Supplied CLI and screenshot observations](lab-a-2026-10-18/README.md) distinguish actual excerpts from operator reports. Stage14 was inspected offline; stages15–18 are supported by subsequent operator evidence, not an independently inspected stage18 PKT. Controlled attack/retests remain pending. No raw PKT, full credential-bearing configuration, screenshot binary or private host inventory was uploaded in this update.
+
+## Lab A update — 2026-11-14
+
+[New evidence notes](lab-a-2026-11-14/README.md) cover Port Security/BPDU Guard observations, private19/21 recovery comparison, final CORE state and DHCP/PAT. CLI, image transcription, offline inspection and collective operator reports are distinguished. AAA is instructions-ready/results-pending; rogue DHCP is deferred. Raw PKT, full converter JSON/XML, passwords/hashes/keys, crash dumps and screenshot binaries are excluded.
+

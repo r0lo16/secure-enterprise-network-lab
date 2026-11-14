@@ -1,4 +1,6 @@
-# Lab A — hardening status through stage18
+# Lab A — historical hardening status through stage18
+
+> Historical snapshot, 2026-10-18. For current recovery, control-test and AAA-pilot status, read the [2026-11-14 progress report](06-lab-a-progress-2026-11-14.md). Pending items below reflect the earlier evidence date, not a fresh claim that all remain untested.
 
 Updated **2026-10-18 (Europe/Warsaw)**. Lab A is operational, but **not finally accepted**. Lab B deployment, attacks/detections and CI are not claimed by this update.
 
@@ -88,3 +90,4 @@ The deltas are based on inspected checkpoint14 and subsequent operator changes. 
 - CI/configuration audit, sanitized evidence release and Lab B implementation/testing remain separate work.
 
 GNS3 was discussed for future emulation; no migration or connection between Lab A and Lab B was performed.
+

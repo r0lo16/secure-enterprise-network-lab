@@ -1,0 +1,83 @@
+LAB A — selected operator-supplied CLI, consolidated 2026-11-14.
+These are excerpts, not commands run by the documentation publisher.
+Unrelated legend/timing lines are omitted where noted. Simulator dates are retained.
+
+=== CORE-01: restored HSRP roles ===
+HQ-SW-CORE-01#show standby brief
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   110 P Active   local           10.10.10.3      10.10.10.1
+Vl20        20   110 P Active   local           10.10.20.3      10.10.20.1
+Vl30        30   110 P Active   local           10.10.30.3      10.10.30.1
+Vl40        40   110 P Active   local           10.10.40.3      10.10.40.1
+Vl50        50   110 P Active   local           10.10.50.3      10.10.50.1
+
+=== CORE-02: restored HSRP roles, not the temporary Active instant ===
+HQ-SW-CORE-02#show standby brief
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   100 P Standby  10.10.10.2      local           10.10.10.1
+Vl20        20   100 P Standby  10.10.20.2      local           10.10.20.1
+Vl30        30   100 P Standby  10.10.30.2      local           10.10.30.1
+Vl40        40   100 P Standby  10.10.40.2      local           10.10.40.1
+Vl50        50   100 P Standby  10.10.50.2      local           10.10.50.1
+
+=== CORE-02: accumulated Guest ACL counts (no paired baseline supplied) ===
+HQ-SW-CORE-02#show access-lists LABA-GUEST-IN
+Extended IP access list LABA-GUEST-IN
+    permit udp host 10.10.50.2 host 224.0.0.2 eq 1985 (508 match(es))
+    permit udp host 10.10.50.3 host 224.0.0.2 eq 1985
+    permit udp any eq bootpc any eq bootps (3 match(es))
+    permit udp 10.10.50.0 0.0.0.255 host 10.10.30.10 eq domain (1 match(es))
+    permit tcp 10.10.50.0 0.0.0.255 host 10.10.30.10 eq domain
+    permit icmp 10.10.50.0 0.0.0.255 host 10.10.50.1 echo (4 match(es))
+    permit icmp 10.10.50.0 0.0.0.255 host 10.10.10.10 echo-reply
+    deny ip any 10.0.0.0 0.255.255.255 (757 match(es))
+    deny ip any 172.16.0.0 0.15.255.255
+    deny ip any 192.168.0.0 0.0.255.255
+    deny ip any 169.254.0.0 0.0.255.255
+    deny ip any 203.0.113.0 0.0.0.3
+    permit icmp 10.10.50.0 0.0.0.255 host 198.51.100.10 echo (4 match(es))
+    permit tcp 10.10.50.0 0.0.0.255 any eq www
+    permit tcp 10.10.50.0 0.0.0.255 any eq 443
+    deny ip any any (2 match(es))
+
+=== CORE-01: OSPF ===
+HQ-SW-CORE-01#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+3.3.3.3           1   FULL/DR         00:00:39    10.255.0.6      GigabitEthernet0/1
+2.2.2.2           1   FULL/DR         00:00:39    10.255.0.10     Vlan901
+
+=== CORE-01: EtherChannel excerpt, flag legend omitted ===
+HQ-SW-CORE-01#show etherchannel summary
+Number of channel-groups in use: 1
+Number of aggregators:           1
+Group  Port-channel  Protocol    Ports
+1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P)
+
+=== CORE-01: NTP selected lines, not real-world clock accuracy ===
+HQ-SW-CORE-01#show ntp status
+Clock is synchronized, stratum 2, reference is 10.10.30.10
+reference time is EE52F10F.00000356 (22:17:51.854 UTC Sun Oct 18 2026)
+clock offset is 0.00 msec, root delay is 0.00  msec
+
+=== HQ edge DHCP: TRANSCRIPTION of supplied screenshot, not pasted text CLI ===
+HQ-RTR-EDGE-01#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.10.20.22      0001.42C5.C19D           --                     Automatic
+10.10.50.22      0090.2B12.C476           --                     Automatic
+10.20.60.22      0001.97E9.7DB0           --                     Automatic
+
+=== HQ edge NAT: directly supplied text CLI after fresh HQ Users traffic ===
+HQ-RTR-EDGE-01#show ip nat translations
+Pro  Inside global     Inside local       Outside local      Outside global
+icmp 203.0.113.1:5     10.10.20.22:5      198.51.100.10:5    198.51.100.10:5
+icmp 203.0.113.1:6     10.10.20.22:6      198.51.100.10:6    198.51.100.10:6
+icmp 203.0.113.1:7     10.10.20.22:7      198.51.100.10:7    198.51.100.10:7
+icmp 203.0.113.1:8     10.10.20.22:8      198.51.100.10:8    198.51.100.10:8
+HQ-RTR-EDGE-01#show ip nat statistics
+Total translations: 4 (0 static, 4 dynamic, 4 extended)
+Outside Interfaces: GigabitEthernet0/2
+Inside Interfaces: GigabitEthernet0/0 , GigabitEthernet0/1
+Hits: 23  Misses: 50
+Expired translations: 19
+Dynamic mappings:

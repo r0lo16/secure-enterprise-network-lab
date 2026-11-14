@@ -1,0 +1,51 @@
+{
+  "documentedAt": "2026-11-14",
+  "evidenceType": "private authenticated decode and XML comparison; no runtime execution",
+  "packetTracerVersion": "9.0.1.0858",
+  "workingReference": {
+    "filename": "LabA_19_port_security_test.pkt",
+    "bytes": 111458,
+    "sha256": "533c57e0c23dac195d9e976e00cb3f33703c28ea062c8f423e012514b95a3208",
+    "deviceObjects": 14,
+    "logicalLinks": 15,
+    "iosDevices": 8,
+    "opens": "operator-reported"
+  },
+  "failingReference": {
+    "filename": "LabA_21_dhcp_snooping_test.pkt",
+    "bytes": 115960,
+    "sha256": "88b92f2b82a400de7bae3c62b968e17a8dcdd16c3882a2b51b460c9d23b93e2f",
+    "deviceObjects": 16,
+    "logicalLinks": 15,
+    "authenticatedDecodeAndXmlParse": true,
+    "loadCrash": "operator-reported",
+    "extraDisconnectedDevices": ["TEST-PC", "TEST-SW"]
+  },
+  "comparison": {
+    "sharedIosRunningConfigsIdentical": true,
+    "sharedIosStartupConfigsIdentical": true,
+    "workingReferenceRunningMatchesStartupOnAllEightIosDevices": true,
+    "sameLogicalCableEndpoints": true,
+    "serverComparedFieldsIdentical": ["MODULE", "GATEWAY", "DNS_SERVER", "HTTP_SERVER", "HTTPS_SERVER", "NTP_SERVER", "SYSLOG_SERVER", "DHCP_SERVERS", "FILE_MANAGER"],
+    "otherChangesExist": ["host/interface saved state", "device timing", "flash contents of two switches", "physical/geoview metadata", "window settings", "command history"],
+    "exactCrashRootCause": "unknown"
+  },
+  "recovery": {
+    "strategy": "byte-identical private copy of working checkpoint19, not a rewritten or repaired21",
+    "sourceFilesModified": false,
+    "desktopAutomation": false,
+    "newRawPktPublished": false
+  },
+  "stage22": {
+    "instructedFilename": "LabA_22_hsrp_final_results.pkt",
+    "reopening": "collectively confirmed by operator with service checklist",
+    "independentBinaryInspection": false,
+    "sha256": null
+  },
+  "stage23": {
+    "instructedFinalFilename": "LabA_23_final_baseline.pkt",
+    "status": "AAA procedure ready; application/test results and final artifact pending",
+    "independentBinaryInspection": false,
+    "sha256": null
+  }
+}
