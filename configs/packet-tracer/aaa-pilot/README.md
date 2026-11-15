@@ -1,10 +1,12 @@
-# Stage23 — guarded LOCAL AAA pilot, results pending
+# Stage23 — historical LOCAL AAA pilot: failed and reverted
 
-**Status2026-11-14: instructions prepared; application, parser support, authentication/authorization tests and final persistence NOT yet evidenced.** This is a one-router pilot, not centralized AAA/accounting or a fleet rollout.
+**Status2026-11-15: pilot FAILED the privilege15 criterion and was reverted. Do not replay this historical procedure as the next task.** Two supplied SSH outputs showed privilege1. Global named lists existed, but the submitted VTY section lacked the EXEC authorization binding; no parser error proves why. The final artifact confirms rollback and restored console state. This was not centralized AAA/accounting or a fleet rollout.
 
-Target: **HQ-RTR-EDGE-01 only**, local CLI console, in a new copy of the working stage22 project. Keep the privileged console session open. Know the existing netadmin password; never publish it. No account/password, routed ACL, VTY source policy or console-line change is included. Enabling AAA can affect default login behavior, so do not assume a fresh console stays unauthenticated.
+[Current closure and acceptance limits](../../../docs/07-lab-a-baseline-closure-2026-11-15.md) / [pilot evidence](../../../evidence/lab-a-2026-11-15/aaa-pilot-excerpts.txt). The apply file below is retained for traceability, NOT as an accepted configuration.
 
-## Preconditions
+Target: **HQ-RTR-EDGE-01 only**, local CLI console, in a new copy of the working stage22 project. Keep the privileged console session open. Know the existing netadmin password; never publish it. The apply delta did not intentionally change accounts/passwords, routed ACLs, VTY source policy or console-line settings. The completed rollback also restores the lab's original console state; see the correction note below. Enabling AAA can affect default login behavior, so do not assume a fresh console stays unauthenticated.
+
+## Historical procedure — preconditions
 
 At the router console, run `enable`, `show running-config | include aaa` and `show running-config | section line vty`.
 
@@ -25,7 +27,7 @@ At the router console, run `enable`, `show running-config | include aaa` and `sh
 
 On HQ edge, `write memory`, then capture `show running-config | include aaa` and the VTY section. Save the complete project as LabA_23_final_baseline.pkt without overwriting22. Close/reopen the new file and repeat one NEW Admin SSH/privilege15 check. Supply the final artifact path for independent inspection; do not infer persistence from the save command alone.
 
-Other devices are unchanged by this delta. This procedure does not repeat already reported DHCP/PAT/HTTPS acceptance and does not close deferred rogue DHCP, full offensive scenarios or other scope/evidence gaps in [the current report](../../../docs/06-lab-a-progress-2026-11-14.md).
+Other devices are unchanged by this delta. This procedure does not repeat already reported DHCP/PAT/HTTPS acceptance and does not close deferred rogue DHCP, full offensive scenarios or other scope/evidence gaps in [the current closure report](../../../docs/07-lab-a-baseline-closure-2026-11-15.md).
 
 ## Required result bundle
 
@@ -34,6 +36,13 @@ Other devices are unchanged by this delta. This procedure does not repeat alread
 - Preserved console access; final reopen/new SSH result.
 - Actual final PKT filename/path for private review (do not commit credential-bearing PKT).
 
-No such execution bundle has yet been received. Local login/EXEC authorization has no central RADIUS/TACACS+ or accounting component.
+A partial execution bundle was received and FAILED privilege acceptance. Wrong-password rejection, fresh post-rollback privilege15 and independent reopening of the last23 save were not supplied. Local login/EXEC authorization has no central RADIUS/TACACS+ or accounting component.
 
 References: [Cisco IOS AAA command reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-a1.html), [Cisco IOS login method lists and AAA disable](https://www.cisco.com/c/en/us/td/docs/routers/access/800/software/configuration/guide/SCG800Guide/SCG800_Guide_BookMap_chapter_01001.html). Runtime verification remains mandatory.
+
+## Rollback correction recorded2026-11-15
+
+Disabling AAA left login under line con0 without a line password in the first saved23 file. Working19 had no console login requirement. The operator explicitly restored that original state; the final private file confirms the correction. The [rollback](02-HQ-RTR-EDGE-01-rollback.txt) now includes line console0 / no login for **this known pre-pilot lab state only**. This is not advice to disable console authentication in production or overwrite an existing authenticated console policy.
+
+Final state: no active AAA, VTY login local / SSH-only / SSH-MGMT; current baseline configuration work closed with limitations. Keep the failed authentication/authorization experiment distinct from the preserved working SSH baseline.
+

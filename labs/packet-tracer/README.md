@@ -18,3 +18,16 @@ Reproducible, credential-free [configuration deltas15–18](../../configs/packet
 
 [Comparison metadata](../../evidence/lab-a-2026-11-14/recovery-comparison.json) and [current report](../../docs/06-lab-a-progress-2026-11-14.md). No new binary checkpoint, full JSON/XML export or credential-bearing backup is published. Historical01–03 binaries remain unchanged.
 
+
+## Final baseline archived — 2026-11-15
+
+The previous stage23-pending description is historical. Actual privately inspected final artifact:
+- Filename:`LabA_23_final_baseline.pkt`;112414bytes;Packet Tracer9.0.1.0858.
+- SHA256:`9744a0267c9d487f0ea9a15dc6cd73695af50671aedd60ab8dcc52fe967bdc3d`.
+- 14objects including power distribution,eight IOS devices,15logical links.
+- Running=startup and equals working19 on8/8 IOS devices; no active AAA; restored HQ console and login local / SSH-only / SSH-MGMT.
+- AAA pilot failed required privilege15 and was rolled back. The final file has the configured HQ account privilege15, not a new proof of fresh SSH privilege15.
+- Private archive integrity checked. Reopening the LAST23 save was not independently observed; static save equality is not a runtime reboot test.
+
+[Current closure](../../docs/07-lab-a-baseline-closure-2026-11-15.md) / [artifact metadata](../../evidence/lab-a-2026-11-15/closure-manifest.json). No final binary, full JSON/XML or private archive is uploaded. The four historical01–03 binaries remain unchanged. Current baseline closure does not waive open requirements/tests.
+

@@ -21,3 +21,8 @@ Large packet captures, disk images and secrets must not be committed.
 
 [New evidence notes](lab-a-2026-11-14/README.md) cover Port Security/BPDU Guard observations, private19/21 recovery comparison, final CORE state and DHCP/PAT. CLI, image transcription, offline inspection and collective operator reports are distinguished. AAA is instructions-ready/results-pending; rogue DHCP is deferred. Raw PKT, full converter JSON/XML, passwords/hashes/keys, crash dumps and screenshot binaries are excluded.
 
+
+## Final baseline closure — 2026-11-15
+
+[Final evidence and sanitized artifact manifest](lab-a-2026-11-15/README.md) record the failed/reverted AAA pilot, the console-residue correction and the inspected final23 save. The update distinguishes actual CLI, operator reports and offline checks; it does not claim fresh privilege15/reopening runtime proof. Raw PKT, credential-bearing exports, ZIP archives and screenshot binaries remain private.
+

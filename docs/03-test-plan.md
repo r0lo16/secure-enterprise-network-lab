@@ -60,7 +60,9 @@ The HQ snooping lease field displayed 0 seconds while Branch displayed86400; cli
 
 See [evidence and exact CLI](../evidence/lab-a-2026-10-18/README.md) and [remaining acceptance work](05-lab-a-hardening-status.md#remaining-work).
 
-## Acceptance update — 2026-11-14
+## Historical acceptance snapshot — 2026-11-14
+
+Stage23 and artifact statuses in this snapshot are superseded by the 2026-11-15 closure update below. Earlier recorded CLI and test boundaries remain unchanged.
 
 Evidence labels: **CLI** = supplied text; **image** = inspected conversation screenshot (not uploaded); **offline** = authenticated file/XML comparison, not runtime; **reported** = operator confirmation.
 
@@ -85,4 +87,19 @@ Evidence labels: **CLI** = supplied text; **image** = inspected conversation scr
 The PT-L2-02 full root-takeover and PT-L2-03 full MAC-flooding rows remain planned. The two narrower admission/guard checks above must not be used to mark those broader attacks complete.
 
 Next acceptance: the [guarded local AAA pilot](../configs/packet-tracer/aaa-pilot/README.md) and final checkpoint review. [Current report](06-lab-a-progress-2026-11-14.md) / [evidence](../evidence/lab-a-2026-11-14/README.md).
+
+
+## Baseline closure update — 2026-11-15
+
+| ID | Check | Outcome / evidence | Remaining boundary |
+|---|---|---|---|
+| PT-23-AAA-LOGIN | Local AAA pilot login/EXEC | SSH login succeeded but two supplied outputs returned privilege1, not required15: **FAILED / NOT ACCEPTED** | Global method list existed, VTY EXEC binding absent in supplied output; no parser trace proves the cause |
+| PT-23-AAA-NEG | Wrong-password rejection | **Not evidenced** | Do not infer PASS from successful correct-password login |
+| PT-23-ROLLBACK | Restore previous access configuration | Final PKT: no active AAA, VTY login local / SSH-only / SSH-MGMT; operator reports SSH works | No fresh post-rollback show privilege15 transcript supplied |
+| PT-23-CONSOLE | Clean up rollback residue | First save left console login without line password; last save restores exact original console config | Restores this lab's prior unauthenticated console, not a production hardening recommendation |
+| PT-23-PERSIST | Save integrity | Offline: running=startup and equals working19 on8/8 IOS devices; all15 logical links retained | Not a fresh power-cycle, reload/convergence or runtime test |
+| PT-23-ARTIFACT | Final checkpoint | Filename/size/version/SHA recorded in [manifest](../evidence/lab-a-2026-11-15/closure-manifest.json); private archive integrity checked | No raw PKT/archive published; no independent observation of reopening the LAST23 save |
+| PT-SCOPE-CLOSE | Current baseline configuration work | Closed by operator with documented limitations | NOT full original-security-scope or full-project acceptance; rogue DHCP deferred, broader attacks and other requirements remain open |
+
+The [closure report](07-lab-a-baseline-closure-2026-11-15.md) is the current status entry point. Historical pending rows above are not instructions to rerun the failed pilot. No requirement, threat scenario or unperformed test is silently removed.
 

@@ -1,0 +1,42 @@
+AAA PILOT — excerpts actually supplied by the operator; documented2026-11-15.
+No new commands were run by the documentation publisher. Password values omitted/not supplied.
+
+=== First fresh SSH session during pilot ===
+C:\>ssh -l netadmin 10.255.0.6
+Password:
+HQ-RTR-EDGE-01>show privilege
+Current privilege level is 1
+
+=== Supplied router configuration during failed pilot ===
+HQ-RTR-EDGE-01#show running-config | include aaa
+aaa new-model
+aaa authentication login SSH-LOCAL local
+aaa authorization exec SSH-LOCAL local
+HQ-RTR-EDGE-01#show running-config | section line vty
+line vty 0 4
+ access-class SSH-MGMT in
+ exec-timeout 5 0
+ login authentication SSH-LOCAL
+ transport input ssh
+
+Observation: submitted VTY output does not contain authorization exec SSH-LOCAL.
+The global list alone is not proof of a VTY EXEC-authorization binding.
+
+=== Further session result after correction instruction ===
+Password:
+HQ-RTR-EDGE-01>show privilege
+Current privilege level is 1
+
+Observation: no parser response showing acceptance/rejection of the attempted
+binding was supplied. Do not assert a proven simulator defect or supported
+method-list persistence from this record.
+
+=== Rollback / closure evidence boundaries ===
+The operator reported SSH works after rollback, then confirmed saving and
+console cleanup. These are operator confirmations, not supplied new privilege15
+or wrong-password-rejection transcripts.
+
+Private inspection of the LAST final23 file, documented in closure-manifest.json,
+confirms no active AAA, VTY login local / SSH-only / SSH-MGMT, original console
+state and running=startup configuration on all8IOS devices. This is OFFLINE
+configuration evidence, not a fresh SSH/runtime/reopening test.

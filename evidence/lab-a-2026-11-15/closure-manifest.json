@@ -1,0 +1,54 @@
+{
+  "documentedAt": "2026-11-15",
+  "artifact": {
+    "filename": "LabA_23_final_baseline.pkt",
+    "bytes": 112414,
+    "sha256": "9744a0267c9d487f0ea9a15dc6cd73695af50671aedd60ab8dcc52fe967bdc3d",
+    "packetTracerVersion": "9.0.1.0858",
+    "deviceObjects": 14,
+    "iosDevices": 8,
+    "logicalLinks": 15,
+    "rawBinaryPublished": false
+  },
+  "checks": {
+    "authenticatedDecodeAndXmlParse": true,
+    "runningMatchesStartupOnEight": true,
+    "runningAndStartupMatchWorking19OnEight": true,
+    "logicalLinksMatchWorking19": true,
+    "noActiveAaa": true,
+    "hqConsoleRestoredToWorking19": true,
+    "hqVtyLoginLocal": true,
+    "hqSshOnly": true,
+    "hqSshMgmtAcl": true,
+    "hqNetadminPrivilege15InConfiguration": true
+  },
+  "pilot": {
+    "result": "FAILED_NOT_ACCEPTED_WITHDRAWN",
+    "suppliedPrivilegeResults": [
+      1,
+      1
+    ],
+    "vtyExecBindingAbsentInSuppliedOutput": true,
+    "exactCauseOfMissingBinding": "not established; no parser response supplied",
+    "wrongPasswordRejectionEvidenced": false,
+    "postRollbackSsh": "operator reports working",
+    "freshPostRollbackPrivilege15Transcript": false
+  },
+  "runtimeBoundaries": {
+    "runtimeSimulationPerformed": false,
+    "lastStage23ReopeningIndependentlyObserved": false,
+    "staticFileCheckIsNotRebootOrConvergenceTest": true
+  },
+  "archive": {
+    "privateZipIntegrityChecked": true,
+    "rawArchivePublished": false
+  },
+  "scope": {
+    "currentBaselineConfigurationWork": "closed with documented limitations",
+    "fullOriginalSecurityAcceptance": "not complete",
+    "rogueDhcp": "deferred/not accepted",
+    "labB": "separate planned phase",
+    "originalRequirementsWaived": false
+  }
+}
+

@@ -1,4 +1,6 @@
-# Lab A — current progress, recovery and final acceptance
+# Lab A — historical progress snapshot, 2026-11-14
+
+> Superseded status: see the [2026-11-15 baseline closure report](07-lab-a-baseline-closure-2026-11-15.md). The AAA pilot below subsequently failed privilege acceptance and was reverted; the actual final23 file has now been inspected. This page preserves the state known before those results.
 
 Updated **2026-11-14 (Europe/Warsaw)**. **Operational baseline, final acceptance in progress.** This report supersedes the pending-status descriptions in the historical stage14–18 snapshot where explicitly stated. It does not claim the entire project or Lab B is complete.
 
@@ -60,3 +62,4 @@ A **byte-identical copy of19**, not a rewritten21, was prepared as the recovery 
 - [Historical stages14–18](05-lab-a-hardening-status.md).
 
 The evidence date above is the documentation consolidation date. CLI output retains the simulator's own timestamps. No raw credential-bearing configs, passwords/hashes, RSA keys, full converter export, personal filesystem paths or screenshot binaries are included in this update. Historical repository binaries are unchanged.
+

@@ -20,7 +20,7 @@ Record decisions and troubleshooting while the work is fresh.
 
 ## Current status
 
-As of2026-11-14, Lab A is operational and in final acceptance. Narrow foreign-MAC and BPDU-Guard tests are evidenced; project recovery uses working checkpoint19, with final HSRP/routing/PAT results supplied and services/reopening reported. The current task is the guarded local AAA pilot on HQ-RTR-EDGE-01: instructions are ready, execution results are pending. Rogue DHCP is deferred. See the [current progress report](06-lab-a-progress-2026-11-14.md); full attack coverage, scope/evidence gaps, Lab B and CI remain unfinished.
+As of2026-11-15, configuration work on the present Lab A baseline is closed and privately archived with explicit limitations. Final checkpoint23 was inspected offline: running/startup and working19 configs match on8/8 IOS devices; the console residue is removed. The local AAA pilot failed privilege15 acceptance and was reverted to login local. Rogue DHCP is deferred. Full original security acceptance, Lab B and CI remain unfinished. [Current closure report](07-lab-a-baseline-closure-2026-11-15.md).
 
 Historical entries below retain the state known at their date; the dated current report supersedes their old next-step lists.
 
@@ -201,4 +201,21 @@ Built SVI/HSRP, Guest ACL, VLAN901 core transit, Branch VLAN60 and routed WAN, O
 **Next:** Receive pilot results and final PKT path; inspect the actual final save and distinguish runtime results from operator reports; reconcile remaining scope limitations before any final acceptance claim. Lab B remains separate.
 
 **Evidence:** [New notes and excerpts](../evidence/lab-a-2026-11-14/README.md), [matrix](03-test-plan.md), [AAA procedure](../configs/packet-tracer/aaa-pilot/README.md).
+
+
+### 2026-11-15 — Stage23 / AAA rollback and baseline closure
+
+**Goal:** Finish the current configuration baseline safely, retain the final artifact privately and reconcile what actually passed.
+
+**Pilot result:** The operator supplied two fresh SSH sessions at privilege1 instead of15. Global SSH-LOCAL authentication/EXEC-authorization lists existed, but the submitted VTY section did not include EXEC authorization binding. No parser error was supplied, so the cause is not established as a Packet Tracer limitation. The pilot is NOT accepted.
+
+**Rollback and correction:** Restored no active AAA, login local, SSH-only and SSH-MGMT. The operator reported SSH works. Offline inspection of the first23 save found an extra login under the HQ console without a line password. The operator removed that residue and saved again, restoring the exact original console state. The historical rollback procedure now explicitly restores that prior state for this guarded lab case.
+
+**Final artifact:** LabA_23_final_baseline.pkt;112414bytes;version9.0.1.0858;SHA2569744a0267c9d487f0ea9a15dc6cd73695af50671aedd60ab8dcc52fe967bdc3d. Eight IOS running/startup configurations match each other and working19; all15 logical links retained. A private archive was integrity-checked. No source file was edited by automation and no raw binary/credential-bearing export is published.
+
+**Acceptance boundary:** Current baseline configuration work is closed, not the entire approved security scope. Fresh post-rollback privilege15 and independent final23 reopening evidence are absent. Rogue DHCP remains deferred; broader attacks, IoT/Branch management/portal alias and other gaps remain visible.
+
+**Next:** Keep the current baseline stable, discuss the next project question, then refresh the separate Lab B host resource/isolation inventory before authorized deployment. Do not reconnect Lab A to Lab B.
+
+**Evidence:** [Closure report](07-lab-a-baseline-closure-2026-11-15.md), [final evidence](../evidence/lab-a-2026-11-15/README.md), [test matrix](03-test-plan.md).
 

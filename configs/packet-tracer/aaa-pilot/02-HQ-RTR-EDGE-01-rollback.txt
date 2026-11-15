@@ -1,9 +1,13 @@
 enable
 configure terminal
 no aaa new-model
+line console 0
+no login
+exit
 line vty 0 4
 login local
 transport input ssh
 access-class SSH-MGMT in
 end
 show running-config | section line vty
+
