@@ -103,3 +103,17 @@ Next acceptance: the [guarded local AAA pilot](../configs/packet-tracer/aaa-pilo
 
 The [closure report](07-lab-a-baseline-closure-2026-11-15.md) is the current status entry point. Historical pending rows above are not instructions to rerun the failed pilot. No requirement, threat scenario or unperformed test is silently removed.
 
+
+## Lab B MVP verification — 2026-11-22 (current)
+
+This new observation supersedes **only** the 2026-11-16 pending status for LABB-01 and LABB-02 in the bootstrap report; all earlier scope is preserved.
+
+| ID | Test | Command (Proxmox root shell, inside CT 211) | Observed result | Evidence | Status |
+|---|---|---|---|---|---|
+| LABB-01 | Client → WWW TCP/80 | `pct exec 211 -- wget --tries=1 --timeout=5 -S -O - http://10.77.20.10/` | HTTP/1.0 200 OK, delivered lab HTML | Operator CLI and Firewall Live View CLIENT/In LABB_ALLOW_HTTP/pass | **PASS** |
+| LABB-02 | Client → WWW SSH TCP/22 | `pct exec 211 -- nc -n -vz -w 3 10.77.20.10 22` | Timeout; sshd shown listening at destination | Firewall Live View CLIENT/In LABB_DENY_CLIENT_SSH/block, matching 10.77.10.10 → 10.77.20.10:22 | **PASS** |
+| LABB-03 | Controlled HTTP request triggers Suricata SID 9000101 | To be performed | No reported IDS alert | Missing | **PENDING** |
+
+Detailed timeline, remediation, PF diagnostics, systemd service and command history: [Lab B ACL evidence report](09-lab-b-firewall-acl-evidence-2026-11-22.md).
+
+**Evidence limitations:** screenshot and terminal snippets were shared in the project conversation; no independent packet capture, export to repo, confirmed IPS block, or reboot persistence test. The duplicate broader HTTP pass rule needs review. An IDS alert is not equivalent to a firewall block.
