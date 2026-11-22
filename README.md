@@ -20,7 +20,7 @@ Final artifact: `LabA_23_final_baseline.pkt`, Packet Tracer9.0.1.0858,112414byte
 
 Start with the [Lab A closure report](docs/07-lab-a-baseline-closure-2026-11-15.md), [current evidence and artifact metadata](evidence/lab-a-2026-11-15/README.md), [test matrix](docs/03-test-plan.md), and [implementation journal](docs/04-implementation-journal.md). The [AAA procedure](configs/packet-tracer/aaa-pilot/README.md) is retained as a failed historical pilot, not the next task.
 
-**Lab B acceptance update (2026-11-22):** The OPNsense guest is running with CLIENT and SERVER interfaces configured and both test LXC containers running. A Python HTTP server in CT 212 is managed via systemd. **LABB-01 PASS:** CT 211 received HTTP/1.0 200 OK from CT 212, and the firewall live log identified LABB_ALLOW_HTTP/pass. **LABB-02 PASS:** a TCP 22 connection timed out, while the live firewall log confirmed LABB_DENY_CLIENT_SSH/block. The initial HTTP failure was caused by both a nonpersistent background web server and missing/unapplied CLIENT PF pass rules; these were corrected. **LABB-03 PENDING:** Suricata IDS custom-rule alert SID 9000101 has not been evidenced. See [Lab B firewall ACL results and CLI commands](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md). Persistence after VM restart and an unscoped duplicate HTTP pass rule remain to review.
+**Lab B acceptance update (2026-11-22):** The OPNsense guest is running with CLIENT and SERVER interfaces configured and both test LXC containers running. A Python HTTP server in CT 212 is managed via systemd. **LABB-01 PASS:** CT 211 received HTTP/1.0 200 OK from CT 212, and the firewall live log identified LABB_ALLOW_HTTP/pass. **LABB-02 PASS:** a TCP 22 connection timed out, while the live firewall log confirmed LABB_DENY_CLIENT_SSH/block. The initial HTTP failure was caused by both a nonpersistent background web server and missing/unapplied CLIENT PF pass rules; these were corrected. **LABB-03 PASS (2026-11-22):** Suricata PCAP IDS on CLIENT/vtnet1 detected a controlled HTTP `/ids-test` request with custom SID **9000210**; the GUI recorded action `allowed` (detection, **not IPS blocking**). See the [completed three-test Lab B report, commands and troubleshooting](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md) and [earlier firewall ACL snapshot](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md). Manual Suricata rule-file overrides, post-reboot persistence and an unscoped duplicate HTTP pass rule remain to review.
 
 **Historical Lab B bootstrap (2026-11-16):** Proxmox resources audited, OPNsense VM 210 created (12 GiB disk, 4 GiB RAM, 3 virtual NICs), and test LXC 211/212 exist (both last observed stopped). Initial VM start failed because Intel VT-x was disabled in BIOS; the host was rebooted with VT-x enabled and `vmx`, `/dev/kvm`, `kvm_intel` were then confirmed. The `qm start 210` command was issued without a displayed error, but guest installation, firewall policies, Suricata and demo tests are **not confirmed**. See [Lab B Proxmox bootstrap and VT-x troubleshooting (2026-11-16)](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md). Lab A and Lab B remain separate; CI/automation and security acceptance are unfinished.
 
@@ -34,7 +34,7 @@ HQ and branch baseline covering VLANs, RSTP, EtherChannel, HSRP, OSPF, ACLs, NAT
 
 ### Lab B — Proxmox
 
-OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata IDS alert remains pending. The earlier Kali, Juice Shop, Loki, Grafana and Alloy scope is deferred, **not removed**. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) and [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md).
+OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata PCAP IDS alert SID 9000210 is confirmed (`allowed`, not an IPS drop). The earlier Kali, Juice Shop, Loki, Grafana and Alloy scope is deferred, **not removed**. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md), and [IDS/DETECT acceptance](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md).
 
 ## Methodology
 
@@ -64,6 +64,7 @@ OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS 
 - [Architecture and addressing](docs/02-architecture-and-addressing.md)
 - [Test plan and evidence matrix](docs/03-test-plan.md)
 - [Implementation journal](docs/04-implementation-journal.md)
+- [Lab B MVP — ALLOW / BLOCK / DETECT, CLI and troubleshooting (2026-11-22)](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md)
 - [Lab B firewall ACL results, commands and troubleshooting (2026-11-22)](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md)
 - [Lab B Proxmox bootstrap and VT-x troubleshooting (2026-11-16)](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md)
 - [Current Lab A closure, final artifact and open scope](docs/07-lab-a-baseline-closure-2026-11-15.md)
