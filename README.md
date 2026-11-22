@@ -6,7 +6,7 @@ A security-focused portfolio project designed to demonstrate the complete lifecy
 
 The project combines a Cisco Packet Tracer enterprise-network baseline with a separately planned isolated Proxmox security lab.
 
-## Current status — 2026-11-16
+## Current status — 2026-11-22
 
 **Configuration work on the current Lab A baseline is closed and privately archived with explicit limitations. This is NOT full acceptance of every original security requirement or completion of the whole project.**
 
@@ -20,7 +20,9 @@ Final artifact: `LabA_23_final_baseline.pkt`, Packet Tracer9.0.1.0858,112414byte
 
 Start with the [Lab A closure report](docs/07-lab-a-baseline-closure-2026-11-15.md), [current evidence and artifact metadata](evidence/lab-a-2026-11-15/README.md), [test matrix](docs/03-test-plan.md), and [implementation journal](docs/04-implementation-journal.md). The [AAA procedure](configs/packet-tracer/aaa-pilot/README.md) is retained as a failed historical pilot, not the next task.
 
-**Lab B update (2026-11-16):** Proxmox resources audited, OPNsense VM 210 created (12 GiB disk, 4 GiB RAM, 3 virtual NICs), and test LXC 211/212 exist (both last observed stopped). Initial VM start failed because Intel VT-x was disabled in BIOS; the host was rebooted with VT-x enabled and `vmx`, `/dev/kvm`, `kvm_intel` were then confirmed. The `qm start 210` command was issued without a displayed error, but guest installation, firewall policies, Suricata and demo tests are **not confirmed**. See [Lab B Proxmox bootstrap and VT-x troubleshooting (2026-11-16)](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md). Lab A and Lab B remain separate; CI/automation and security acceptance are unfinished.
+**Lab B acceptance update (2026-11-22):** The OPNsense guest is running with CLIENT and SERVER interfaces configured and both test LXC containers running. A Python HTTP server in CT 212 is managed via systemd. **LABB-01 PASS:** CT 211 received HTTP/1.0 200 OK from CT 212, and the firewall live log identified LABB_ALLOW_HTTP/pass. **LABB-02 PASS:** a TCP 22 connection timed out, while the live firewall log confirmed LABB_DENY_CLIENT_SSH/block. The initial HTTP failure was caused by both a nonpersistent background web server and missing/unapplied CLIENT PF pass rules; these were corrected. **LABB-03 PENDING:** Suricata IDS custom-rule alert SID 9000101 has not been evidenced. See [Lab B firewall ACL results and CLI commands](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md). Persistence after VM restart and an unscoped duplicate HTTP pass rule remain to review.
+
+**Historical Lab B bootstrap (2026-11-16):** Proxmox resources audited, OPNsense VM 210 created (12 GiB disk, 4 GiB RAM, 3 virtual NICs), and test LXC 211/212 exist (both last observed stopped). Initial VM start failed because Intel VT-x was disabled in BIOS; the host was rebooted with VT-x enabled and `vmx`, `/dev/kvm`, `kvm_intel` were then confirmed. The `qm start 210` command was issued without a displayed error, but guest installation, firewall policies, Suricata and demo tests are **not confirmed**. See [Lab B Proxmox bootstrap and VT-x troubleshooting (2026-11-16)](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md). Lab A and Lab B remain separate; CI/automation and security acceptance are unfinished.
 
 Open requirement/evidence gaps include portal.corp.lab (tested alias:portal.lab.test), IoT policy/host validation, Branch management sharing VLAN60, failure coverage, per-device NTP evidence/real-world time, and other residual risks listed in the closure report. Original requirements are retained, not silently waived. Raw final PKT, credential-bearing JSON/XML and the private archive are **not published**.
 
@@ -32,7 +34,7 @@ HQ and branch baseline covering VLANs, RSTP, EtherChannel, HSRP, OSPF, ACLs, NAT
 
 ### Lab B — Proxmox
 
-Bootstrap now underway on Proxmox: VM 210 and two test LXC containers exist; hardware KVM availability is restored after enabling Intel VT-x. OPNsense guest setup, isolated traffic validation, IDS alerting and all acceptance tests remain pending. The earlier Kali, Juice Shop, Loki, Grafana and Alloy scope is deferred, **not removed**. See [Lab B Proxmox bootstrap and VT-x troubleshooting (2026-11-16)](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md).
+OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata IDS alert remains pending. The earlier Kali, Juice Shop, Loki, Grafana and Alloy scope is deferred, **not removed**. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) and [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md).
 
 ## Methodology
 
@@ -62,6 +64,7 @@ Bootstrap now underway on Proxmox: VM 210 and two test LXC containers exist; har
 - [Architecture and addressing](docs/02-architecture-and-addressing.md)
 - [Test plan and evidence matrix](docs/03-test-plan.md)
 - [Implementation journal](docs/04-implementation-journal.md)
+- [Lab B firewall ACL results, commands and troubleshooting (2026-11-22)](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md)
 - [Lab B Proxmox bootstrap and VT-x troubleshooting (2026-11-16)](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md)
 - [Current Lab A closure, final artifact and open scope](docs/07-lab-a-baseline-closure-2026-11-15.md)
 - [Historical recovery / pre-pilot status, 2026-11-14](docs/06-lab-a-progress-2026-11-14.md)
