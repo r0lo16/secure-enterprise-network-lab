@@ -129,3 +129,57 @@ The **final OPNsense UI screenshot** shows SID 9000210, CLIENT, src 10.77.10.10,
 - OPNsense Firewall → Log Files → Live View, action `block`, `LABB_DENY_CLIENT_SSH` (operator pasted log lines).
 - OPNsense Services → Intrusion Detection → Administration → Alerts **screenshot**, SID 9000210 / action `allowed` (operator supplied).
 - The repository text documents the screenshots' content, but **binary images are not part of this change** unless added separately after privacy review.
+
+
+## 2026-12-03 — operational retest (11 days after initial MVP)
+
+> **Retest: LABB-01 PASS / LABB-02 PASS / LABB-03 PASS.** Evidence supplied by operator (Proxmox CLI, OPNsense raw filter log, IDS GUI). No controlled VM reboot, cold-boot verification, IPS blocking or independent packet capture has been demonstrated.
+
+| ID | Input / response | Independent evidence | Outcome |
+|---|---|---|---|
+| LABB-01 | CT211 GET `/` → CT212 `10.77.20.10:80`: `HTTP/1.0 200 OK`, HTML Lab B | PF `pass,in` on `vtnet1` at `2026-12-03T18:54:49+00:00` | **PASS — ALLOW** |
+| LABB-02 | CT211 TCP 22: `Connection timed out` | `/var/log/filter/latest.log`: `match,block,in` on `vtnet1`, `10.77.10.10:39614 -> 10.77.20.10:22` at `18:54:50–52 UTC`; another blocked attempt at `18:59:37–39 UTC` from source port `58902` | **PASS — PF BLOCK** |
+| LABB-03 | CT211 GET `/ids-test` → CT212: HTTP 200, body `LAB B - IDS TEST OK` | IDS Alerts screenshot, `2026-12-03 18:54:53` as displayed: SID **9000210**, CLIENT, `10.77.10.10:59842 -> 10.77.20.10:80`, signature `LABB DETECT HTTP ids-test`, action `allowed` | **PASS — PCAP IDS DETECT; NOT IPS DROP** |
+
+PF log times above include explicit UTC offset (+00:00). The IDS screenshot's displayed clock is not assumed to be UTC. This was a controlled lab HTTP marker, not an exploit.
+
+### Reproduce — run on Proxmox (`root@pve`)
+
+```bash
+pct exec 211 -- sh -c 'printf "GET / HTTP/1.1\r\nHost: 10.77.20.10\r\nConnection: close\r\n\r\n" | nc -n -w 5 10.77.20.10 80 | head -n 12'
+pct exec 211 -- nc -n -vz -w 3 10.77.20.10 22
+pct exec 211 -- sh -c 'printf "GET /ids-test HTTP/1.1\r\nHost: 10.77.20.10\r\nConnection: close\r\n\r\n" | nc -n -w 5 10.77.20.10 80'
+```
+
+Read filter evidence on **OPNsense** (VM210 → Shell → `sh`):
+
+```sh
+ls -lh /var/log/filter/
+grep '10.77.20.10' /var/log/filter/latest.log | tail -n 20
+```
+
+OPNsense Live View appeared empty, but `/var/log/filter/filter_20261203.log` existed (and `latest.log` pointed to it) and held `block,in` events. Thus packet blocking **and file logging** were confirmed despite the GUI view. The specific reason the GUI showed nothing **has not been established**.
+
+### Suricata configuration persistence check — without VM restart
+
+- OPNsense 26.7: Suricata reported running (PID 57830 at observation time).
+- Rule file `/usr/local/etc/suricata/opnsense.rules/labb-ids-test.rules` still existed and contained SID `9000210`.
+- `/usr/local/etc/suricata/conf.d/99-labb.yaml` still existed, specifying `OPNsense.rules` and `labb-ids-test.rules`.
+- Generated `suricata.yaml` includes both `installed_rules.yaml` and `/usr/local/etc/suricata/conf.d/99-labb.yaml`; base `installed_rules.yaml` listed only `OPNsense.rules`.
+- `suricata -T -c /usr/local/etc/suricata/suricata.yaml` returned `EXIT CODE: 0`; `rule-files redefined` and GUI `manual overwrites` warnings remain. Potential conflicts with later managed rulesets **not resolved**.
+
+### Command mistakes diagnosed in this retest
+
+| Symptom | Cause and correction |
+|---|---|
+| `Unit suricata.service could not be found`, `suricata: command not found` (127) | Suricata commands were run on Proxmox Debian instead of OPNsense FreeBSD. Use VM210 shell for `service suricata`. |
+| `root@OPNsense:~: Command not found`, `Info:: Too many arguments`, `DOCTYPE: Event not found` | Terminal prompts, prior command output or HTML were pasted as commands. Paste **only** commands. |
+| `Unmatched '''`, `Invalid null command`, HTTP 400 | Proxmox `pct exec`/Bash pipeline was pasted into OPNsense `csh`; incomplete HTTP request resulted. Run `pct` on Proxmox and send the request from CT211. |
+| SSH timeout with empty Live View | A timeout alone is not evidence of policy. The corresponding OPNsense raw `filterlog` showed `match,block,in` on TCP 22. |
+
+### Open verification / remediation
+
+1. Safe backup (do not use previously ~99.66%-full SMB target), then **controlled OPNsense reboot and repeat three tests**. Current 11-day gap does **not** prove cold-boot persistence.
+2. Review `conf.d/99-labb.yaml` before adding managed IDS rules; its `rule-files` definition can replace the generated rule list.
+3. Investigate empty Live View, inspect duplicate/broad HTTP PASS rule, prepare sanitized screenshots and offline demonstration.
+4. Planned Kali, Juice Shop, observability and expanded scenarios remain pending. No new binary screenshot was committed by this text update.
