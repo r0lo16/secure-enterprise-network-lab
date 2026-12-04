@@ -145,3 +145,32 @@ Two screenshot references from the user session were inspected:
 - Preserve OPNsense XML config export and manually added Suricata files **outside host**; LVM VG metadata backup and same-pool snapshot are not enough for full disaster recovery.
 - Thin pool: capacity alerting / autoextend policy requires review; keep the ~4.25 GiB VG reserve in mind. The SMB location was still nearly full.
 - Next project phase: isolated Nmap recon tests → rule development and detection → hardening and retest, followed by Grafana/Loki/Alloy and portfolio evidence.
+
+
+## 2026-12-04 — next-day functional confirmation after VM210 cold boot
+
+This **additional next-day check** supplements the **2026-12-03 cold-boot 3/3 PASS** already documented above. It is not a second controlled cold boot or a repeated snapshot exercise.
+
+**Operator-provided evidence (04 Dec, display/HTTP clocks as shown):**
+
+| Check | Result | Interpretation |
+|---|---|---|
+| OPNsense management HTTPS | `curl -k ... https://10.77.99.1/` → `HTTP 200` | GUI reachable |
+| LABB-01, CT211 → CT212:80 | `HTTP/1.0 200 OK`; response `Date: Fri, 04 Dec 2026 08:21:33 GMT` | **PASS — ALLOW**; service remained functional |
+| LABB-02, CT211 → CT212:22 | `Connection timed out` | Consistent with policy; **no raw PF log dated 04 Dec supplied in this exchange**. Earlier confirmed `block,in` at **03 Dec 20:11:17–19 UTC**, after OPNsense boot |
+| LABB-03, CT211 GET `/ids-test` | `HTTP/1.0 200 OK`, body `LAB B - IDS TEST OK`, response `Date: Fri, 04 Dec 2026 08:21:37 GMT`; matching fresh IDS GUI alert | **PASS — DETECT**, independently correlated with Suricata GUI |
+
+The **new alert screenshot** shows:
+- Timestamp displayed `2026-12-04T08:21:37.1565...` (truncated by GUI).
+- SID **9000210**, action **allowed**, interface **CLIENT**.
+- Source `10.77.10.10:33990` → destination `10.77.20.10:80`.
+- Message `LABB DETECT HTTP ids-test`.
+- Historical alerts still visible: **03 Dec ~20:12:11**, source port **34224** (post-boot) and **03 Dec ~18:54:53**, source port **59842** (pre-boot).
+
+**OPNsense guest diagnostics (04 Dec):** `uptime` showed `up 12:17` at 08:23; `sysctl kern.boottime` reported `Thu Dec 3 20:06:10 2026`; Suricata `service suricata status` reported running PID **77416**. `suricata -T -c /usr/local/etc/suricata/suricata.yaml` returned **exit code 0** with informational `rule-files redefined`. The rule and YAML include have already been checked in the earlier report; a fresh 04 Dec rule file listing was not supplied. In the 04 Dec raw-filterlog inspection the **newest visible blocks were dated 03 Dec 20:11:17–19 UTC**. The requested December 4 `nc` timeout was not yet independently paired with a December 4 PF log entry.
+
+The operator initially pasted `pct exec` into **OPNsense FreeBSD `sh`**, yielding `sh: pct: not found`. The original CLI results above were obtained successfully on **Proxmox `root@pve`**, where `pct` is installed. This is a command-context mistake, **not an IDS or firewall failure**.
+
+**Current interpretation:** One controlled VM210 cold start has already been accepted with correlated PF and IDS evidence; the next-day HTTP and fresh IDS alert show continued availability/detection. The warning `manual overwrites` remains visible. This does **not** prove behavior after upgrades or managed rule feed changes, and no new binary screenshot was committed by this text update.
+
+Next engineering step: back up manual IDS configuration off-host, then review `conf.d/99-labb.yaml` and native OPNsense rules deployment before expanding Nmap-based detection scenarios.
