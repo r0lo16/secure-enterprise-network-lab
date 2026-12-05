@@ -4,9 +4,13 @@ A security-focused portfolio project designed to demonstrate the complete lifecy
 
 **design → baseline → attack → detect → harden → retest → evidence**
 
-The project combines a Cisco Packet Tracer enterprise-network baseline with a separately planned isolated Proxmox security lab.
+The project combines a Cisco Packet Tracer enterprise-network baseline with a separate, operational isolated Proxmox security lab.
 
-## Current status — 2026-11-22
+## Current status — 2026-12-05
+
+**Lab B expansion — 2026-12-05:** CT213 dnsmasq 2.90 (offline installation), CT214 Juice Shop 20.5.0 / Node v24.23.0 in dedicated DMZ, narrow stateful PF rules, internal DNS and loopback SSH browser access are operational. Three custom Suricata signatures SID 9000210 (HTTP URI), 9000211 (DNS UDP/TCP), 9000212 (HTTP User-Agent on TCP3000) produced fresh EVE alerts with action allowed. Before/after PF evidence, ten DMZ acceptance checks and HTTP200 after CT211 resolver reboot were observed. These are benign marker detections, not exploit/IPS acceptance. Custom rules moved outside generated rules directory; manual YAML override and upgrade persistence remain open. SOC, Kali attack scenarios, automation and full project acceptance remain pending. [Full implementation/runbook, business rationale, commands, evidence and limitations](docs/12-lab-b-dns-dmz-web-detection-2026-12-05.md).
+
+### Historical baseline and acceptance milestones
 
 **Configuration work on the current Lab A baseline is closed and privately archived with explicit limitations. This is NOT full acceptance of every original security requirement or completion of the whole project.**
 
@@ -40,7 +44,7 @@ HQ and branch baseline covering VLANs, RSTP, EtherChannel, HSRP, OSPF, ACLs, NAT
 
 ### Lab B — Proxmox
 
-OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata PCAP IDS alert SID 9000210 is confirmed (`allowed`, not an IPS drop). The earlier Kali, Juice Shop, Loki, Grafana and Alloy scope is deferred, **not removed**. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md), and [IDS/DETECT acceptance](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md).
+OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata PCAP IDS alert SID 9000210 is confirmed (`allowed`, not an IPS drop). The DNS and Juice Shop DMZ expansion is operational as of 2026-12-05 (see report 12). Kali attack scenarios, Loki, Grafana and Alloy remain pending. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md), and [IDS/DETECT acceptance](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md).
 
 ## Methodology
 
@@ -64,6 +68,9 @@ OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS 
 - [ ] Phase 7 — Final report and portfolio release
 
 ## Documentation
+
+- [Lab B DNS, DMZ, Juice Shop and Web Detection — full runbook (2026-12-05)](docs/12-lab-b-dns-dmz-web-detection-2026-12-05.md)
+- [Lab B cold boot and storage (2026-12-03–04)](docs/11-lab-b-cold-boot-persistence-lvm-resize-2026-12-03.md)
 
 - [Project charter](docs/00-project-charter.md)
 - [Threat model](docs/01-threat-model.md)
