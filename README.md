@@ -6,9 +6,11 @@ A security-focused portfolio project designed to demonstrate the complete lifecy
 
 The project combines a Cisco Packet Tracer enterprise-network baseline with a separate, operational isolated Proxmox security lab.
 
-## Current status — 2026-12-05
+## Current status — 2026-12-06
 
-**Lab B expansion — 2026-12-05:** CT213 dnsmasq 2.90 (offline installation), CT214 Juice Shop 20.5.0 / Node v24.23.0 in dedicated DMZ, narrow stateful PF rules, internal DNS and loopback SSH browser access are operational. Three custom Suricata signatures SID 9000210 (HTTP URI), 9000211 (DNS UDP/TCP), 9000212 (HTTP User-Agent on TCP3000) produced fresh EVE alerts with action allowed. Before/after PF evidence, ten DMZ acceptance checks and HTTP200 after CT211 resolver reboot were observed. These are benign marker detections, not exploit/IPS acceptance. Custom rules moved outside generated rules directory; manual YAML override and upgrade persistence remain open. SOC, Kali attack scenarios, automation and full project acceptance remain pending. [Full implementation/runbook, business rationale, commands, evidence and limitations](docs/12-lab-b-dns-dmz-web-detection-2026-12-05.md).
+**Mini SOC — 2026-12-06:** CT215 (Debian 12 unprivileged LXC) runs Loki 3.7.11, Alloy 1.22.0 and Grafana 13.3.2. PF and three historical Suricata SIDs are centralized; LABB-07 fresh DNS log forwarding PASS. Grafana health HTTP200, database OK, loopback-only listener and Explore PF results verified. Three systemd hardening directives were independently identified as incompatible with the LXC mount namespace and overridden locally; AppArmor and unprivileged isolation retained. Dashboard provisioning, fresh IDS retest, LABB-08, expanded-stack persistence, backup and attack/defense acceptance remain open. [Full Mini SOC runbook](docs/13-lab-b-mini-soc-pf-suricata-2026-12-06.md).
+
+**Lab B expansion — 2026-12-05:** CT213 dnsmasq 2.90 (offline installation), CT214 Juice Shop 20.5.0 / Node v24.23.0 in dedicated DMZ, narrow stateful PF rules, internal DNS and loopback SSH browser access are operational. Three custom Suricata signatures SID 9000210 (HTTP URI), 9000211 (DNS UDP/TCP), 9000212 (HTTP User-Agent on TCP3000) produced fresh EVE alerts with action allowed. Before/after PF evidence, ten DMZ acceptance checks and HTTP200 after CT211 resolver reboot were observed. These are benign marker detections, not exploit/IPS acceptance. Custom rules moved outside generated rules directory; manual YAML override and upgrade persistence remain open. At that milestone SOC was pending; see Dec6 update above. Kali attack scenarios, automation and full project acceptance remain pending. [Full implementation/runbook, business rationale, commands, evidence and limitations](docs/12-lab-b-dns-dmz-web-detection-2026-12-05.md).
 
 ### Historical baseline and acceptance milestones
 
@@ -44,7 +46,7 @@ HQ and branch baseline covering VLANs, RSTP, EtherChannel, HSRP, OSPF, ACLs, NAT
 
 ### Lab B — Proxmox
 
-OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata PCAP IDS alert SID 9000210 is confirmed (`allowed`, not an IPS drop). The DNS and Juice Shop DMZ expansion is operational as of 2026-12-05 (see report 12). Kali attack scenarios, Loki, Grafana and Alloy remain pending. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md), and [IDS/DETECT acceptance](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md).
+OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS + logged SSH BLOCK** was observed on 2026-11-22. Suricata PCAP IDS alert SID 9000210 is confirmed (`allowed`, not an IPS drop). The DNS and Juice Shop DMZ expansion is operational as of 2026-12-05 (see report 12). Loki, Grafana and Alloy are operational as of Dec6 (report 13); Kali attack scenarios and dashboard acceptance remain pending. See [bootstrap and VT-x troubleshooting](docs/08-lab-b-proxmox-bootstrap-2026-11-16.md) [ACL implementation and evidence](docs/09-lab-b-firewall-acl-evidence-2026-11-22.md), and [IDS/DETECT acceptance](docs/10-lab-b-ids-allow-block-detect-2026-11-22.md).
 
 ## Methodology
 
@@ -68,6 +70,8 @@ OPNsense VM 210 and isolated test LXC 211/212 are running; ACL demo **HTTP PASS 
 - [ ] Phase 7 — Final report and portfolio release
 
 ## Documentation
+
+- [Lab B Mini SOC — centralized logging and Grafana (2026-12-05–06)](docs/13-lab-b-mini-soc-pf-suricata-2026-12-06.md)
 
 - [Lab B DNS, DMZ, Juice Shop and Web Detection — full runbook (2026-12-05)](docs/12-lab-b-dns-dmz-web-detection-2026-12-05.md)
 - [Lab B cold boot and storage (2026-12-03–04)](docs/11-lab-b-cold-boot-persistence-lvm-resize-2026-12-03.md)
