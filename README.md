@@ -6,7 +6,15 @@ A security-focused portfolio project designed to demonstrate the complete lifecy
 
 The project combines a Cisco Packet Tracer enterprise-network baseline with a separate, operational isolated Proxmox security lab.
 
-## Current status — 2026-12-06
+## Current status — 2026-12-10
+
+The [final project report](docs/16-final-project-report.md) summarizes the architecture, verified results, backup and remaining acceptance checks.
+
+- **Lab A CI:** the port audit passed for five switches on main. [GitHub Actions result](https://github.com/r0lo16/secure-enterprise-network-lab/actions/runs/48557466440)
+- **Lab B:** LABB-09 passed all five segmentation checks. LABB-10 confirmed the HTTP test marker in local Suricata EVE. [Test evidence](docs/15-lab-b-segmentation-and-http-marker-2026-12-09.md)
+- **Backup:** VM 210 and CTs 211–215 were copied off-host. All six archives passed the compression integrity test. A restore rehearsal remains open.
+
+## Earlier milestones
 
 **Mini SOC — 2026-12-06:** CT215 (Debian 12 unprivileged LXC) runs Loki 3.7.11, Alloy 1.22.0 and Grafana 13.3.2. PF and three historical Suricata SIDs are centralized; LABB-07 fresh DNS log forwarding PASS. Grafana health HTTP200, database OK, loopback-only listener and Explore PF results verified. Three systemd hardening directives were independently identified as incompatible with the LXC mount namespace and overridden locally; AppArmor and unprivileged isolation retained. Dashboard provisioning, fresh IDS retest, LABB-08, expanded-stack persistence, backup and attack/defense acceptance remain open. [Full Mini SOC runbook](docs/13-lab-b-mini-soc-pf-suricata-2026-12-06.md).
 
