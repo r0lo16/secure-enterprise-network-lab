@@ -1,0 +1,26 @@
+name: Lab A port audit
+
+'on':
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'automation/audit_ports.py'
+      - 'configs/packet-tracer/hardening-15-18/15_ssh_i_nieuzywane_porty/**'
+      - '.github/workflows/audit-ports.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'automation/audit_ports.py'
+      - 'configs/packet-tracer/hardening-15-18/15_ssh_i_nieuzywane_porty/**'
+      - '.github/workflows/audit-ports.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check switch port configurations
+        run: python3 automation/audit_ports.py
